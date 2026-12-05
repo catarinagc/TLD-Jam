@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://ctbfyd6ekoebl"]
+
+[ext_resource type="Texture2D" uid="uid://xxtxbnctx2rw" path="res://assets/IMG_0391.PNG" id="1_non13"]
+[ext_resource type="Texture2D" uid="uid://cgykp2djngre5" path="res://assets/IMG_0399.PNG" id="2_wpjv3"]
+[ext_resource type="Texture2D" uid="uid://cy3ydu20ejwl5" path="res://assets/IMG_0398.PNG" id="3_hxdvu"]
+[ext_resource type="Texture2D" uid="uid://cfwm5mhrcuijd" path="res://assets/IMG_0392.PNG" id="4_tpdbo"]
+[ext_resource type="Texture2D" uid="uid://cjq8cqvpab21f" path="res://assets/maquina_de_escrever.PNG" id="5_vw56y"]
+[ext_resource type="Texture2D" uid="uid://dcu3lqa7832th" path="res://assets/IMG_0390.PNG" id="6_skjvl"]
+
+[sub_resource type="Animation" id="Animation_non13"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Img0399/Img0398:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(304.55835, 1.0130615)]
+}
+
+[sub_resource type="Animation" id="Animation_wpjv3"]
+resource_name = "blue"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Img0399/Img0398:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.56, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(304.55835, 1.0130615), Vector2(27, 1.013), Vector2(304.55835, 1.0130615)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hxdvu"]
+_data = {
+&"RESET": SubResource("Animation_non13"),
+&"blue": SubResource("Animation_wpjv3")
+}
+
+[node name="Node2D" type="Node2D" unique_id=2083322247]
+
+[node name="Img0399" type="Sprite2D" parent="." unique_id=1627650015]
+position = Vector2(962, 811.5)
+scale = Vector2(1.003125, 0.49351847)
+texture = ExtResource("2_wpjv3")
+
+[node name="Img0398" type="Sprite2D" parent="Img0399" unique_id=1961650546]
+position = Vector2(304.55835, 1.0130615)
+rotation = 3.1415923
+scale = Vector2(0.9968848, 1.0003006)
+texture = ExtResource("3_hxdvu")
+
+[node name="Img0391" type="Sprite2D" parent="." unique_id=862468955]
+position = Vector2(960, 269.5)
+scale = Vector2(1, 0.50833327)
+texture = ExtResource("1_non13")
+
+[node name="Img0392" type="Sprite2D" parent="Img0391" unique_id=1889952780]
+position = Vector2(-258, 3.442688)
+scale = Vector2(1, 0.98998207)
+texture = ExtResource("4_tpdbo")
+
+[node name="MaquinaDeEscrever" type="Sprite2D" parent="." unique_id=273203053]
+position = Vector2(1281, 794.00006)
+scale = Vector2(0.6745371, 0.67453706)
+texture = ExtResource("5_vw56y")
+
+[node name="Monitor" type="Sprite2D" parent="." unique_id=870388619]
+position = Vector2(873, 277)
+scale = Vector2(0.9138889, 0.9138889)
+texture = ExtResource("6_skjvl")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=653464890]
+libraries/ = SubResource("AnimationLibrary_hxdvu")
