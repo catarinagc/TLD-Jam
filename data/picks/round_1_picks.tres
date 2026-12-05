@@ -28,19 +28,19 @@ metadata/_custom_type_script = "uid://daov81esdqs0j"
 [sub_resource type="Resource" id="Resource_wowpa"]
 script = ExtResource("1_j1nyj")
 value = 2
-text = "Good"
+text = "Harming valuable resources"
 metadata/_custom_type_script = "uid://daov81esdqs0j"
 
 [sub_resource type="Resource" id="Resource_i6g32"]
 script = ExtResource("1_j1nyj")
 value = 0
-text = "Neutral"
+text = "Developing new tools"
 metadata/_custom_type_script = "uid://daov81esdqs0j"
 
 [sub_resource type="Resource" id="Resource_1l0tm"]
 script = ExtResource("1_j1nyj")
 value = -1
-text = "Bad"
+text = "Great for kids"
 metadata/_custom_type_script = "uid://daov81esdqs0j"
 
 [resource]
