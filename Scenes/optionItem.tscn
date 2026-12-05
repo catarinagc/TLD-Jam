@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://clrnj10i5u2gy"]
+
+[ext_resource type="Script" uid="uid://be40xg1684t2m" path="res://Scripts/optionItem.gd" id="1_mmu3d"]
+
+[node name="OptionItem" type="PanelContainer" unique_id=1905777026]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mmu3d")
+card_size = Vector2(300, 242)
+overlay_size = Vector2(300, 242)
+overlay_margin = 0.0
+image_size = Vector2(300, 242)
+
+[node name="Image" type="TextureRect" parent="." unique_id=242710392]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Word" type="Label" parent="." unique_id=1935759096]
+layout_mode = 2
+horizontal_alignment = 1
+vertical_alignment = 1

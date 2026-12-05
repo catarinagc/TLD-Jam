@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://mcl5i8em56lc"]
+
+[ext_resource type="Texture2D" uid="uid://cgykp2djngre5" path="res://Assets/IMG_0399.PNG" id="1_i6g32"]
+[ext_resource type="Script" uid="uid://bkhk1xfqeotcr" path="res://Scripts/roundManager.gd" id="1_qxrlw"]
+[ext_resource type="Script" uid="uid://cpx2fx72na5wa" path="res://Scripts/editor_area.gd" id="2_wrm1d"]
+[ext_resource type="Script" uid="uid://citnxcevhpj45" path="res://Scripts/writer_area.gd" id="3_3dryh"]
+[ext_resource type="PackedScene" uid="uid://clrnj10i5u2gy" path="res://Scenes/optionItem.tscn" id="3_wowpa"]
+[ext_resource type="Script" uid="uid://blrosnjmrp28k" path="res://Scripts/sequence_ui.gd" id="4_wowpa"]
+[ext_resource type="Texture2D" uid="uid://d23vqqqhja7ph" path="res://Assets/IMG_0389.PNG" id="5_v158k"]
+[ext_resource type="Texture2D" uid="uid://p0kgjw4fpswx" path="res://Assets/IMG_0393.PNG" id="8_h4fw4"]
+
+[node name="Game" type="Control" unique_id=1847773247]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="." unique_id=56521009]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_i6g32")
+
+[node name="RoundManager" type="Node" parent="." unique_id=1004191094 node_paths=PackedStringArray("editor_area", "writer_area", "title_label", "timer_label")]
+script = ExtResource("1_qxrlw")
+editor_area = NodePath("../EditorArea")
+writer_area = NodePath("../WriterArea")
+title_label = NodePath("../HUD/TitleLabel")
+timer_label = NodePath("../HUD/TimerLabel")
+metadata/_custom_type_script = "uid://bkhk1xfqeotcr"
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1143355135]
+
+[node name="TitleLabel" type="Label" parent="HUD" unique_id=1723401834]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -1920.0
+offset_bottom = 23.0
+grow_horizontal = 0
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=1285448882]
+offset_left = 1767.0
+offset_top = 3.0
+offset_right = 1920.0
+offset_bottom = 50.0
+
+[node name="EditorArea" type="Control" parent="." unique_id=551495663 node_paths=PackedStringArray("slots_container", "grid", "sequence_ui")]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 71.0
+offset_bottom = 540.0
+grow_horizontal = 2
+script = ExtResource("2_wrm1d")
+slots_container = NodePath("MarginContainer/HBox/Slots")
+slot_size = Vector2(960, 469)
+option_item_scene = ExtResource("3_wowpa")
+default_overlay = ExtResource("5_v158k")
+grid = NodePath("MarginContainer/HBox/Right/Control/GridContainer")
+sequence_ui = NodePath("MarginContainer/HBox/Right/SequenceUI")
+
+[node name="MarginContainer" type="MarginContainer" parent="EditorArea" unique_id=245565183]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBox" type="HBoxContainer" parent="EditorArea/MarginContainer" unique_id=1417127294]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Slots" type="HBoxContainer" parent="EditorArea/MarginContainer/HBox" unique_id=1107483297]
+custom_minimum_size = Vector2(960, 469)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Right" type="VBoxContainer" parent="EditorArea/MarginContainer/HBox" unique_id=459774681]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SequenceUI" type="HBoxContainer" parent="EditorArea/MarginContainer/HBox/Right" unique_id=1098293329]
+layout_mode = 2
+script = ExtResource("4_wowpa")
+
+[node name="Control" type="Control" parent="EditorArea/MarginContainer/HBox/Right" unique_id=226448748]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GridContainer" type="GridContainer" parent="EditorArea/MarginContainer/HBox/Right/Control" unique_id=1736913683]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="WriterArea" type="Control" parent="." unique_id=1575822787 node_paths=PackedStringArray("page", "blank_label", "grid", "sequence_ui")]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -540.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("3_3dryh")
+page = NodePath("MarginContainer/HBoxContainer/CenterContainer/Page")
+blank_label = NodePath("MarginContainer/HBoxContainer/CenterContainer/Page/BlankLabel")
+option_item_scene = ExtResource("3_wowpa")
+default_card_background = ExtResource("8_h4fw4")
+grid = NodePath("MarginContainer/HBoxContainer/VBoxContainer/Control/OptionsGrid")
+sequence_ui = NodePath("MarginContainer/HBoxContainer/VBoxContainer/SequenceUI")
+
+[node name="MarginContainer" type="MarginContainer" parent="WriterArea" unique_id=528043620]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="WriterArea/MarginContainer" unique_id=999656511]
+layout_mode = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="WriterArea/MarginContainer/HBoxContainer" unique_id=1169400252]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Page" type="TextureRect" parent="WriterArea/MarginContainer/HBoxContainer/CenterContainer" unique_id=391663843]
+custom_minimum_size = Vector2(420, 300)
+layout_mode = 2
+expand_mode = 1
+
+[node name="BlankLabel" type="Label" parent="WriterArea/MarginContainer/HBoxContainer/CenterContainer/Page" unique_id=573988324]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WriterArea/MarginContainer/HBoxContainer" unique_id=1947395563]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SequenceUI" type="HBoxContainer" parent="WriterArea/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1808976987]
+layout_mode = 2
+script = ExtResource("4_wowpa")
+
+[node name="Control" type="Control" parent="WriterArea/MarginContainer/HBoxContainer/VBoxContainer" unique_id=174466334]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="OptionsGrid" type="GridContainer" parent="WriterArea/MarginContainer/HBoxContainer/VBoxContainer/Control" unique_id=1444987974]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+columns = 3

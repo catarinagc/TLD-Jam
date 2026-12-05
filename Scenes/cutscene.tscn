@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://be34uon2a38lv"]
+
+[ext_resource type="Script" uid="uid://d3wbyxbgj6c3p" path="res://Scripts/cutsceneManager.gd" id="1_7n648"]
+[ext_resource type="Texture2D" uid="uid://bismyhf62lmvm" path="res://Assets/IMG_0386.PNG" id="2_vlwh7"]
+[ext_resource type="Texture2D" uid="uid://dgggjmt3m62qi" path="res://Assets/IMG_0385.PNG" id="3_jd5kf"]
+
+[node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_right = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7n648")
+result_label = NodePath("ResultLabel")
+score_label = NodePath("ScoreLabel")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1819490030]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vlwh7")
+
+[node name="Img0385" type="Sprite2D" parent="." unique_id=148389263]
+position = Vector2(964, 547)
+texture = ExtResource("3_jd5kf")
+
+[node name="WinnerArt" type="Control" parent="." unique_id=1429142700]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1629897205]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="ResultLabel" type="Label" parent="." unique_id=1928942352]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.77800006
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.24005127
+grow_horizontal = 2
+grow_vertical = 0

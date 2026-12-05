@@ -11,13 +11,22 @@ config_version=5
 [application]
 
 config/name="FakeNewsGame"
+run/main_scene="uid://cqxt6jhy52dl"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://ctlgvkcvjyxlo"
+Buttons="*uid://dpcgvw3vs76rt"
+GameManager="*uid://cxuiv6yw8g327"
+
 [display]
 
-window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 
 [physics]
 

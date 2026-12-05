@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cqxt6jhy52dl"]
+
+[ext_resource type="Script" uid="uid://dv6ts4ilhmloc" path="res://Scripts/join_screen.gd" id="1_juhg0"]
+
+[node name="StartMenu" type="Control" unique_id=177334890]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="JoinUI" type="Control" parent="." unique_id=536079071 node_paths=PackedStringArray("editor_label", "writer_label", "hint_label")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_juhg0")
+editor_label = NodePath("VBoxContainer/Editor_Label")
+writer_label = NodePath("VBoxContainer/Writter_Label")
+hint_label = NodePath("VBoxContainer/Hint_Label")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="JoinUI" unique_id=452593727]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 539.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Editor_Label" type="Label" parent="JoinUI/VBoxContainer" unique_id=1334834221]
+layout_mode = 2
+
+[node name="Writter_Label" type="Label" parent="JoinUI/VBoxContainer" unique_id=1963818510]
+layout_mode = 2
+
+[node name="Hint_Label" type="Label" parent="JoinUI/VBoxContainer" unique_id=600788076]
+layout_mode = 2
