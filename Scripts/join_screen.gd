@@ -1,7 +1,4 @@
 extends Control
-## The editor plays on a controller: press A on it to claim the editor slot.
-## The writer is always on the keyboard, so it needs no joining.
-## Start (controller) or Enter (keyboard) begins once a controller has joined.
 
 @export var editor_label: Label
 @export var writer_label: Label
@@ -58,4 +55,4 @@ func _refresh() -> void:
 		editor_label.text = "EDITOR (controller)\n%s" % Input.get_joy_name(editor_device)
 		hint_label.text = "Press START on the controller or ENTER to begin  (B to leave)"
 
-	writer_label.text = "WRITER (keyboard)\nArrows + Z X C V"
+	writer_label.text = "WRITER (keyboard)\nArrows + WASD + SPACE"

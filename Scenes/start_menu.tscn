@@ -27,15 +27,17 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 539.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Editor_Label" type="Label" parent="JoinUI/VBoxContainer" unique_id=1334834221]
 layout_mode = 2
+theme_override_font_sizes/font_size = 50
 
 [node name="Writter_Label" type="Label" parent="JoinUI/VBoxContainer" unique_id=1963818510]
 layout_mode = 2
+theme_override_font_sizes/font_size = 50
 
 [node name="Hint_Label" type="Label" parent="JoinUI/VBoxContainer" unique_id=600788076]
 layout_mode = 2
+theme_override_font_sizes/font_size = 50
