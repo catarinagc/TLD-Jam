@@ -4,7 +4,9 @@
 [ext_resource type="Script" uid="uid://bkhk1xfqeotcr" path="res://Scripts/roundManager.gd" id="1_qxrlw"]
 [ext_resource type="Script" uid="uid://cpx2fx72na5wa" path="res://Scripts/editor_area.gd" id="2_wrm1d"]
 [ext_resource type="Script" uid="uid://citnxcevhpj45" path="res://Scripts/writer_area.gd" id="3_3dryh"]
+[ext_resource type="Texture2D" uid="uid://xxtxbnctx2rw" path="res://Assets/IMG_0391.PNG" id="3_rfjv2"]
 [ext_resource type="PackedScene" uid="uid://clrnj10i5u2gy" path="res://Scenes/optionItem.tscn" id="3_wowpa"]
+[ext_resource type="Texture2D" uid="uid://cfwm5mhrcuijd" path="res://Assets/IMG_0392.PNG" id="4_1phco"]
 [ext_resource type="Script" uid="uid://blrosnjmrp28k" path="res://Scripts/sequence_ui.gd" id="4_wowpa"]
 [ext_resource type="Texture2D" uid="uid://d23vqqqhja7ph" path="res://Assets/IMG_0389.PNG" id="5_v158k"]
 [ext_resource type="Texture2D" uid="uid://dcu3lqa7832th" path="res://Assets/IMG_0390.PNG" id="6_h4fw4"]
@@ -12,6 +14,117 @@
 [ext_resource type="Resource" uid="uid://cm3woi8ya8he8" path="res://Scripts/button_icons.tres" id="8_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://cs4pbgmqaukko" path="res://Assets/IMG_0400.PNG" id="10_ldgsr"]
 [ext_resource type="Texture2D" uid="uid://cy3ydu20ejwl5" path="res://Assets/IMG_0398.PNG" id="11_o5yvi"]
+
+[sub_resource type="Animation" id="Animation_ewbju"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1167.9999, 814.00006)]
+}
+
+[sub_resource type="Animation" id="Animation_85qyi"]
+resource_name = "bg_blue_anim"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.24, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1167.9999, 814.00006), Vector2(1130.9999, 814.00006), Vector2(1167.9999, 814.00006)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iivbl"]
+_data = {
+&"RESET": SubResource("Animation_ewbju"),
+&"bg_blue_anim": SubResource("Animation_85qyi")
+}
+
+[sub_resource type="Animation" id="Animation_nb51f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-2.9875488, -7.686801)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../Background/lighter_blue_bg:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1107.3661, 814.00006)]
+}
+
+[sub_resource type="Animation" id="Animation_1phco"]
+resource_name = "blue_bg_anim"
+length = 5.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../Background/lighter_blue_bg:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.11, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1107.3661, 814.00006), Vector2(1073.9999, 814.00006), Vector2(1107.3661, 814.00006)]
+}
+
+[sub_resource type="Animation" id="Animation_nnt18"]
+resource_name = "brown_bg_anim"
+length = 5.0
+loop_mode = 1
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"new_marker",
+"time": -0.36666667
+}]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.3, 5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-435.1867, -8.5714035), Vector2(-351.53528, -8.5714035), Vector2(-435.1867, -8.5714035)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ewbju"]
+_data = {
+&"RESET": SubResource("Animation_nb51f"),
+&"blue_bg_anim": SubResource("Animation_1phco"),
+&"brown_bg_anim": SubResource("Animation_nnt18")
+}
 
 [node name="Game" type="Control" unique_id=1847773247]
 layout_mode = 3
@@ -30,6 +143,30 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_i6g32")
 
+[node name="lighter_blue_bg" type="Sprite2D" parent="Background" unique_id=1760051435]
+position = Vector2(1107.3661, 814.00006)
+rotation = 3.1415927
+scale = Vector2(0.8499423, 0.47592592)
+texture = ExtResource("11_o5yvi")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Background/lighter_blue_bg" unique_id=2068156135]
+libraries/ = SubResource("AnimationLibrary_iivbl")
+autoplay = &"bg_blue_anim"
+
+[node name="brown_bg" type="Sprite2D" parent="." unique_id=899487911]
+position = Vector2(961, 271.5)
+scale = Vector2(1.0041667, 0.52500004)
+texture = ExtResource("3_rfjv2")
+
+[node name="lighter_brown" type="Sprite2D" parent="brown_bg" unique_id=622370265]
+position = Vector2(-2.9875488, -7.686801)
+scale = Vector2(0.99585056, 1.0000001)
+texture = ExtResource("4_1phco")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="brown_bg/lighter_brown" unique_id=1703993839]
+libraries/ = SubResource("AnimationLibrary_ewbju")
+autoplay = &"brown_bg_anim"
+
 [node name="RoundManager" type="Node" parent="." unique_id=1004191094 node_paths=PackedStringArray("editor_area", "writer_area", "title_label", "timer_label")]
 script = ExtResource("1_qxrlw")
 editor_area = NodePath("../EditorArea")
@@ -47,6 +184,7 @@ anchor_right = 1.0
 offset_left = -1920.0
 offset_bottom = 23.0
 grow_horizontal = 0
+theme_override_font_sizes/font_size = 46
 horizontal_alignment = 1
 
 [node name="TimerLabel" type="Label" parent="HUD" unique_id=1285448882]
@@ -54,6 +192,7 @@ offset_left = 1767.0
 offset_top = 3.0
 offset_right = 1920.0
 offset_bottom = 50.0
+theme_override_font_sizes/font_size = 67
 
 [node name="EditorArea" type="Control" parent="." unique_id=551495663 node_paths=PackedStringArray("slot", "slot_image", "grid", "sequence_ui")]
 layout_mode = 1
@@ -70,9 +209,9 @@ default_overlay = ExtResource("5_v158k")
 grid = NodePath("MarginContainer/HBox/Right/Control/GridContainer")
 sequence_ui = NodePath("MarginContainer/HBox/Right/SequenceUI")
 
-[node name="Img0390" type="Sprite2D" parent="EditorArea" unique_id=658893721]
-position = Vector2(797, 252)
-scale = Vector2(0.68615156, 0.7263889)
+[node name="monitor" type="Sprite2D" parent="EditorArea" unique_id=658893721]
+position = Vector2(802, 212)
+scale = Vector2(0.8439346, 0.89342463)
 texture = ExtResource("6_h4fw4")
 
 [node name="MarginContainer" type="MarginContainer" parent="EditorArea" unique_id=245565183]
@@ -122,6 +261,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -105.0
+offset_top = -75.0
+offset_right = -2.901245
+offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -154,42 +297,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Left" type="Control" parent="WriterArea/VBoxContainer" unique_id=1643197503]
-clip_contents = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="Typewriter" type="TextureRect" parent="WriterArea/VBoxContainer/Left" unique_id=429386716]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.007
-anchor_right = 0.65400004
-anchor_bottom = 1.0
-offset_left = -173.0
-offset_top = 18.22
-offset_right = 192.46796
-offset_bottom = 5.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("10_ldgsr")
-expand_mode = 1
-
-[node name="Text" type="RichTextLabel" parent="WriterArea/VBoxContainer/Left" unique_id=1933817441]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -0.052
-anchor_top = 0.25800002
-anchor_right = 0.896
-anchor_bottom = 0.455
-offset_left = 291.816
-offset_top = 24.679993
-offset_right = -164.36804
-offset_bottom = 43.299988
-mouse_filter = 2
-bbcode_enabled = true
-scroll_active = false
-
 [node name="Right" type="Control" parent="WriterArea/VBoxContainer" unique_id=324522194]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -220,10 +327,65 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -117.0
+offset_top = -12.0
+offset_right = 61.75
+offset_bottom = 38.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 3
 
-[node name="Img0398" type="Sprite2D" parent="." unique_id=1760051435]
-position = Vector2(961, 1087)
-texture = ExtResource("11_o5yvi")
+[node name="Left" type="Control" parent="WriterArea/VBoxContainer" unique_id=1643197503]
+clip_contents = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Typewriter" type="TextureRect" parent="WriterArea/VBoxContainer/Left" unique_id=429386716]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.007
+anchor_right = 0.65400004
+anchor_bottom = 1.0
+offset_left = -444.0
+offset_top = -115.78
+offset_right = 219.25763
+offset_bottom = 28.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.1200012, 1.1200012)
+texture = ExtResource("10_ldgsr")
+expand_mode = 1
+
+[node name="Text" type="RichTextLabel" parent="WriterArea/VBoxContainer/Left" unique_id=1933817441]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.052
+anchor_top = 0.25800002
+anchor_right = 0.896
+anchor_bottom = 0.455
+offset_left = 330.816
+offset_top = -63.320007
+offset_right = -125.36804
+offset_bottom = -44.700012
+mouse_filter = 2
+bbcode_enabled = true
+scroll_active = false
+
+[node name="separador_azul" type="ColorRect" parent="." unique_id=756451888]
+layout_mode = 0
+offset_left = -19.999998
+offset_top = 551.00006
+offset_right = 19.180002
+offset_bottom = 565.9051
+scale = Vector2(50, 0.6)
+color = Color(0.21828088, 0.5944986, 0.70725316, 1)
+
+[node name="separador_vermelho" type="ColorRect" parent="." unique_id=1948642284]
+layout_mode = 0
+offset_left = -19.999998
+offset_top = 543.0
+offset_right = -0.1799984
+offset_bottom = 557.905
+scale = Vector2(99.01821, 0.57487446)
+color = Color(0.8956367, 0.31824926, 0.3230531, 1)
