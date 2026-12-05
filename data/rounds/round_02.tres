@@ -5,11 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://dv0tdpw33qhmt" path="res://Assets/round2/HousingGood.png" id="2_ajaph"]
 [ext_resource type="Script" uid="uid://b3fkc6ns15bdr" path="res://Scripts/roundData.gd" id="2_d7qo5"]
 [ext_resource type="Texture2D" uid="uid://cx26eai52pcis" path="res://Assets/round2/HousingMid.png" id="3_v8k6n"]
+[ext_resource type="Resource" uid="uid://qhfca12cdkrg" path="res://data/picks/round_2_picks.tres" id="5_ajaph"]
 
 [resource]
 script = ExtResource("2_d7qo5")
 title = "Housing is…."
 duration = 15.0
+picks = Array[ExtResource("1_i1fhk")]([ExtResource("5_ajaph")])
 finalTitles = Array[String](["Housing is more affordable than ever!", "Housing is scarce and overpriced", "Housing is a profitable market"])
 finalImages = Array[Texture2D]([ExtResource("1_2itwn"), ExtResource("2_ajaph"), ExtResource("3_v8k6n")])
 metadata/_custom_type_script = "uid://b3fkc6ns15bdr"
