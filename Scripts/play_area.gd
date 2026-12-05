@@ -1,19 +1,5 @@
 class_name PlayArea
 extends Control
-## Base script for the editor's and the writer's play areas (EditorArea and WriterArea extend it).
-## Handles what both share: moving a cursor over the options, confirming one, playing the
-## button sequence, scoring, and moving on to the next pick.
-## Receives buttons from RoundManager through handle_button().
-##
-## A round is a list of picks. In each pick the player chooses ONE option and completes its
-## sequence. After the last pick, all_picks_done is emitted and the area locks itself.
-##
-## Subclasses override these hooks:
-##   _options_for(pick)              which options this player chooses from
-##   _reset_visuals(total_picks)     round starts: prepare / clear the area
-##   _show_pick(pick, index)         a new pick begins (e.g. show its page)
-##   _pick_completed(index, option)  awaited after a correct sequence: play the reward animation
-##   _finish_visuals()               all picks are done
 
 signal all_picks_done
 
@@ -31,6 +17,15 @@ var label_scheme: int = Buttons.Scheme.CONTROLLER
 @export var grid: GridContainer
 @export var sequence_ui: SequenceUI
 
+@export_group("Stick")
+@export var stick_deadzone := 0.5
+@export var stick_repeat_delay := 0.35
+@export var stick_repeat_rate := 0.15
+
+var stick_device := -1
+var _stick_dir := Vector2i.ZERO
+var _stick_timer := 0.0
+
 var state := State.LOCKED
 var score := 0
 var cursor := 0
@@ -47,6 +42,41 @@ var _token := 0
 func _ready() -> void:
 	sequence_ui.completed.connect(_on_sequence_completed)
 
+func _process(delta: float) -> void:
+	if stick_device < 0 or state != State.SELECTING:
+		_stick_dir = Vector2i.ZERO
+		return
+
+	var left := Vector2(
+		Input.get_joy_axis(stick_device, JOY_AXIS_LEFT_X),
+		Input.get_joy_axis(stick_device, JOY_AXIS_LEFT_Y))
+	var right := Vector2(
+		Input.get_joy_axis(stick_device, JOY_AXIS_RIGHT_X),
+		Input.get_joy_axis(stick_device, JOY_AXIS_RIGHT_Y))
+
+	# Whichever stick is pushed further wins.
+	var v := left if left.length() >= right.length() else right
+	var dir := Vector2i.ZERO
+	if v.length() >= stick_deadzone:
+		if absf(v.x) > absf(v.y):
+			dir = Vector2i(int(signf(v.x)), 0)
+		else:
+			dir = Vector2i(0, int(signf(v.y)))
+
+	if dir == Vector2i.ZERO:
+		_stick_dir = dir
+		return
+
+	if dir != _stick_dir:
+		_stick_dir = dir
+		_stick_timer = stick_repeat_delay
+		_move_cursor(dir.x, dir.y)
+	else:
+		_stick_timer -= delta
+		if _stick_timer <= 0.0:
+			_stick_timer = stick_repeat_rate
+			_move_cursor(dir.x, dir.y)
+			
 func _options_for(_pick: PickData) -> Array[OptionData]:
 	return []
 

@@ -3,17 +3,12 @@ extends Control
 @export var animation_player: AnimationPlayer
 @export var result_label: Label
 @export var score_label: Label
+@export var result_image: TextureRect
 
-# Optional: nodes that are only visible for one outcome.
-@export var editor_winner_nodes: Array[CanvasItem] = []
-@export var writer_winner_nodes: Array[CanvasItem] = []
-@export var tie_nodes: Array[CanvasItem] = []
-
-## Debug only. Players should learn who won from the title, not from numbers.
 @export var show_scores := false
 
 @export var fallback_duration := 4.0 
-@export var skip_after := 1.0   # seconds before the cutscene can be skipped
+@export var skip_after := 1.0
 
 var _done := false
 var _age := 0.0
@@ -22,15 +17,27 @@ var _age := 0.0
 func _ready() -> void:
 	var winner := GameManager.last_winner
 
-	var animation_name := "tie"
 	var text := "TIE!"
+	var index := 2
 	match winner:
 		GameManager.Winner.EDITOR:
-			animation_name = "editor_wins"
 			text = "THE EDITOR WINS THE ROUND"
+			index = 0
 		GameManager.Winner.WRITER:
-			animation_name = "writer_wins"
 			text = "THE WRITER WINS THE ROUND"
+			index = 1
+
+	var round_data: RoundData = null
+	if GameManager.current_round >= 0 and GameManager.current_round < GameManager.rounds.size():
+		round_data = GameManager.rounds[GameManager.current_round]
+		if round_data:
+			var custom := round_data.get_final_title(index)
+			if custom != "":
+				text = custom
+			var img := round_data.get_final_image(index)
+			if result_image:
+				result_image.texture = img
+				result_image.visible = img != null
 
 	result_label.text = text
 	if score_label:
@@ -38,19 +45,8 @@ func _ready() -> void:
 		if show_scores:
 			score_label.text = "Editor %d  -  %d Writer" % [GameManager.last_editor_score, GameManager.last_writer_score]
 
-	for n in editor_winner_nodes:
-		n.visible = winner == GameManager.Winner.EDITOR
-	for n in writer_winner_nodes:
-		n.visible = winner == GameManager.Winner.WRITER
-	for n in tie_nodes:
-		n.visible = winner == GameManager.Winner.TIE
-
-	if animation_player and animation_player.has_animation(animation_name):
-		animation_player.animation_finished.connect(func(_name): _finish())
-		animation_player.play(animation_name)
-	else:
-		await get_tree().create_timer(fallback_duration).timeout
-		_finish()
+	await get_tree().create_timer(fallback_duration).timeout
+	_finish()
 
 
 func _process(delta: float) -> void:

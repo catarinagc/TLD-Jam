@@ -136,6 +136,7 @@ option_item_scene = ExtResource("3_wowpa")
 default_card_background = ExtResource("8_h4fw4")
 grid = NodePath("VBoxContainer/Right/VBoxContainer/Control/OptionsGrid")
 sequence_ui = NodePath("VBoxContainer/Right/VBoxContainer/SequenceUI")
+stick_repeat_delay = 0.5
 
 [node name="VBoxContainer" type="HBoxContainer" parent="WriterArea" unique_id=2127635858]
 layout_mode = 1

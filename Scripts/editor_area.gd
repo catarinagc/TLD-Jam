@@ -6,9 +6,12 @@ extends PlayArea
 @export var pop_scale := 1.3
 
 
+func _ready() -> void:
+	super._ready()
+	stick_device = GameManager.editor_device
+	
 func _options_for(pick: PickData) -> Array[OptionData]:
 	return pick.editor_options
-
 
 func _reset_visuals(_total_picks: int) -> void:
 	slot_image.texture = null
