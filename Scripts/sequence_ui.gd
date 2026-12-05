@@ -4,16 +4,20 @@ extends HBoxContainer
 signal completed
 signal failed
 
+@export var icons: ButtonIcons
 var sequence: Array[JoyButton] = []
 var index := 0
 var label_scheme: int = Buttons.Scheme.CONTROLLER
 
 @export var cap_size := 64.0 # size of each button square
 @export var cap_font_size := 28
+@export var icon_size := Vector2(48, 48)
+@export var icon_gap := 4
 
 func _ready() -> void:
 	alignment = BoxContainer.ALIGNMENT_CENTER
-	custom_minimum_size.y = cap_size + 8
+	add_theme_constant_override("separation", icon_gap)
+	custom_minimum_size.y = icon_size.y
 
 func start(new_sequence: Array[JoyButton], scheme: int) -> void:
 	sequence = new_sequence
@@ -53,15 +57,25 @@ func _rebuild() -> void:
 	_clear_caps()
 
 	for b in sequence:
-		var cap := PanelContainer.new()
-		cap.custom_minimum_size = Vector2(cap_size, cap_size)
-		var label := Label.new()
-		label.text = Buttons.label_for(b, label_scheme)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override("font_size", cap_font_size)
-		cap.add_child(label)
-		add_child(cap)
+		var tex := icons.get_icon(b, label_scheme) if icons else null
+		var item: Control
+		if tex:
+			var rect := TextureRect.new()
+			rect.texture = tex
+			rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			item = rect
+		else:
+			var label := Label.new()
+			label.text = Buttons.label_for(b, label_scheme)
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			label.add_theme_font_size_override("font_size", cap_font_size)
+			item = label
+
+		item.custom_minimum_size = icon_size
+		item.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(item)
 	_refresh()
 
 
@@ -69,7 +83,7 @@ func _refresh() -> void:
 	for i in get_child_count():
 		var cap := get_child(i) as Control
 		if i < index:
-			cap.modulate = Color(0.4, 1.0, 0.4)        # done
+			cap.modulate = Color(1, 1, 1, 0.20)         # done
 		elif i == index:
 			cap.modulate = Color.WHITE                  # press this one
 		else:

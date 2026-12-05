@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ButtonIcons" format=3 uid="uid://cm3woi8ya8he8"]
+
+[ext_resource type="Script" uid="uid://drpb6r7cxbqu7" path="res://Scripts/button_icons.gd" id="1_02d45"]
+[ext_resource type="Texture2D" uid="uid://dgnlditxanuus" path="res://Assets/icons/IMG_0403.PNG" id="1_jsys7"]
+[ext_resource type="Texture2D" uid="uid://v22r2a82srwa" path="res://Assets/icons/IMG_0401.PNG" id="2_n8cpf"]
+[ext_resource type="Texture2D" uid="uid://cvf1e0esmmpas" path="res://Assets/icons/IMG_0402.PNG" id="3_dcbx6"]
+[ext_resource type="Texture2D" uid="uid://bsgqsf56kgm58" path="res://Assets/icons/IMG_0404.PNG" id="4_h6a41"]
+[ext_resource type="Texture2D" uid="uid://d3kf2fo27bb22" path="res://Assets/icons/IMG_0407.PNG" id="5_0bmj8"]
+[ext_resource type="Texture2D" uid="uid://dtu7ej3nbegwk" path="res://Assets/icons/IMG_0406.PNG" id="6_idw36"]
+[ext_resource type="Texture2D" uid="uid://bql0qqvms3gu3" path="res://Assets/icons/IMG_0408.PNG" id="7_c4guk"]
+[ext_resource type="Texture2D" uid="uid://7htgpyebm4mf" path="res://Assets/icons/IMG_0405.PNG" id="8_fs12i"]
+
+[resource]
+script = ExtResource("1_02d45")
+pad_up = ExtResource("8_fs12i")
+pad_down = ExtResource("5_0bmj8")
+pad_left = ExtResource("6_idw36")
+pad_right = ExtResource("7_c4guk")
+key_w = ExtResource("4_h6a41")
+key_s = ExtResource("3_dcbx6")
+key_a = ExtResource("1_jsys7")
+key_d = ExtResource("2_n8cpf")
+metadata/_custom_type_script = "uid://drpb6r7cxbqu7"

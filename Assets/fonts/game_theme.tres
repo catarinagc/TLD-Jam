@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://bqogfhwf2yw8o"]
+
+[ext_resource type="FontFile" uid="uid://djk20yvyb7pkc" path="res://Assets/fonts/PEIXE___.ttf" id="1_w3qh8"]
+
+[resource]
+default_font = ExtResource("1_w3qh8")

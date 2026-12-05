@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://d23vqqqhja7ph" path="res://Assets/IMG_0389.PNG" id="5_v158k"]
 [ext_resource type="Texture2D" uid="uid://dcu3lqa7832th" path="res://Assets/IMG_0390.PNG" id="6_h4fw4"]
 [ext_resource type="Texture2D" uid="uid://p0kgjw4fpswx" path="res://Assets/IMG_0393.PNG" id="8_h4fw4"]
+[ext_resource type="Resource" uid="uid://cm3woi8ya8he8" path="res://Scripts/button_icons.tres" id="8_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://cs4pbgmqaukko" path="res://Assets/IMG_0400.PNG" id="10_ldgsr"]
 
 [node name="Game" type="Control" unique_id=1847773247]
@@ -103,8 +104,12 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="SequenceUI" type="HBoxContainer" parent="EditorArea/MarginContainer/HBox/Right" unique_id=1098293329]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 script = ExtResource("4_wowpa")
+icons = ExtResource("8_o5yvi")
+cap_size = 300.0
+icon_size = Vector2(100, 100)
 
 [node name="Control" type="Control" parent="EditorArea/MarginContainer/HBox/Right" unique_id=226448748]
 layout_mode = 2
@@ -131,7 +136,9 @@ offset_top = -540.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("3_3dryh")
+blank_placeholder = "????????"
 page_text = NodePath("VBoxContainer/Left/Text")
+min_font_size = 30
 option_item_scene = ExtResource("3_wowpa")
 default_card_background = ExtResource("8_h4fw4")
 grid = NodePath("VBoxContainer/Right/VBoxContainer/Control/OptionsGrid")
@@ -196,8 +203,12 @@ grow_vertical = 2
 size_flags_horizontal = 3
 
 [node name="SequenceUI" type="HBoxContainer" parent="WriterArea/VBoxContainer/Right/VBoxContainer" unique_id=1808976987]
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 script = ExtResource("4_wowpa")
+icons = ExtResource("8_o5yvi")
+cap_size = 300.0
+icon_size = Vector2(100, 100)
 
 [node name="Control" type="Control" parent="WriterArea/VBoxContainer/Right/VBoxContainer" unique_id=174466334]
 layout_mode = 2
