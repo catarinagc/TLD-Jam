@@ -1,12 +1,16 @@
 [gd_resource type="Resource" script_class="RoundData" format=3 uid="uid://rm86h174bwof"]
 
+[ext_resource type="Texture2D" uid="uid://bmx4jjeofunbw" path="res://Assets/AIBadEnvironment.png" id="1_3qjqj"]
+[ext_resource type="Texture2D" uid="uid://dam0fmy5mqmof" path="res://Assets/AIGoodEnviroment.png" id="2_gx4s6"]
 [ext_resource type="Script" uid="uid://b3fkc6ns15bdr" path="res://Scripts/roundData.gd" id="2_i2kc4"]
 [ext_resource type="Resource" uid="uid://b56s17tvv6lnq" path="res://data/picks/round_1_picks.tres" id="2_tdmjb"]
 [ext_resource type="Script" uid="uid://chb67c73iy2cy" path="res://Scripts/pickData.gd" id="2_uxcq3"]
+[ext_resource type="Texture2D" uid="uid://b8qioymdo34hq" path="res://Assets/AIMidEnvironment.png" id="3_wbu68"]
 
 [resource]
 script = ExtResource("2_i2kc4")
 title = "AI is ..."
 picks = Array[ExtResource("2_uxcq3")]([ExtResource("2_tdmjb")])
 finalTitles = Array[String](["AI is building new habitat for wildlife", "AI is hurting the environment", "AI is developing new tools"])
+finalImages = Array[Texture2D]([ExtResource("1_3qjqj"), ExtResource("2_gx4s6"), ExtResource("3_wbu68")])
 metadata/_custom_type_script = "uid://b3fkc6ns15bdr"
