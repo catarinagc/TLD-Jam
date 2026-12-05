@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoundData" format=3 uid="uid://ddli0ted7smko"]
+
+[ext_resource type="Script" uid="uid://chb67c73iy2cy" path="res://Scripts/pickData.gd" id="1_i1fhk"]
+[ext_resource type="Script" uid="uid://b3fkc6ns15bdr" path="res://Scripts/roundData.gd" id="2_d7qo5"]
+
+[resource]
+script = ExtResource("2_d7qo5")
+title = "Housing is…."
+duration = 15.0
+finalTitles = Array[String](["Housing is more affordable than ever!", "Housing is scarce and overpriced", "Housing is a profitable market"])
+metadata/_custom_type_script = "uid://b3fkc6ns15bdr"
