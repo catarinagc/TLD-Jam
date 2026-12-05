@@ -232,10 +232,10 @@ size_flags_horizontal = 3
 
 [node name="TextureRect" type="TextureRect" parent="EditorArea/MarginContainer/HBox/Slot" unique_id=80519199]
 layout_mode = 0
-offset_left = 397.0
-offset_top = 134.0
-offset_right = 656.0
-offset_bottom = 348.0
+offset_left = 266.0
+offset_top = 47.0
+offset_right = 654.0
+offset_bottom = 353.0
 expand_mode = 1
 stretch_mode = 5
 
@@ -261,10 +261,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -105.0
-offset_top = -75.0
-offset_right = -2.901245
-offset_bottom = -20.0
+offset_left = -95.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
@@ -285,8 +282,8 @@ page_text = NodePath("VBoxContainer/Left/Text")
 min_font_size = 30
 option_item_scene = ExtResource("3_wowpa")
 default_card_background = ExtResource("8_h4fw4")
-grid = NodePath("VBoxContainer/Right/VBoxContainer/Control/OptionsGrid")
-sequence_ui = NodePath("VBoxContainer/Right/VBoxContainer/SequenceUI")
+grid = NodePath("VBoxContainer/Right/MarginContainer/VBoxContainer/Control/OptionsGrid")
+sequence_ui = NodePath("VBoxContainer/Right/MarginContainer/VBoxContainer/SequenceUI")
 stick_repeat_delay = 0.5
 
 [node name="VBoxContainer" type="HBoxContainer" parent="WriterArea" unique_id=2127635858]
@@ -301,16 +298,20 @@ grow_vertical = 2
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="WriterArea/VBoxContainer/Right" unique_id=1947395563]
+[node name="MarginContainer" type="MarginContainer" parent="WriterArea/VBoxContainer/Right" unique_id=1984885739]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="WriterArea/VBoxContainer/Right/MarginContainer" unique_id=1947395563]
+layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SequenceUI" type="HBoxContainer" parent="WriterArea/VBoxContainer/Right/VBoxContainer" unique_id=1808976987]
+[node name="SequenceUI" type="HBoxContainer" parent="WriterArea/VBoxContainer/Right/MarginContainer/VBoxContainer" unique_id=1808976987]
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 script = ExtResource("4_wowpa")
@@ -318,19 +319,17 @@ icons = ExtResource("8_o5yvi")
 cap_size = 300.0
 icon_size = Vector2(100, 100)
 
-[node name="Control" type="Control" parent="WriterArea/VBoxContainer/Right/VBoxContainer" unique_id=174466334]
+[node name="Control" type="Control" parent="WriterArea/VBoxContainer/Right/MarginContainer/VBoxContainer" unique_id=174466334]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="OptionsGrid" type="GridContainer" parent="WriterArea/VBoxContainer/Right/VBoxContainer/Control" unique_id=1444987974]
+[node name="OptionsGrid" type="GridContainer" parent="WriterArea/VBoxContainer/Right/MarginContainer/VBoxContainer/Control" unique_id=1444987974]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -117.0
 offset_top = -12.0
-offset_right = 61.75
-offset_bottom = 38.0
+offset_right = 19.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 3
@@ -364,10 +363,10 @@ anchor_left = -0.052
 anchor_top = 0.25800002
 anchor_right = 0.896
 anchor_bottom = 0.455
-offset_left = 330.816
-offset_top = -63.320007
-offset_right = -125.36804
-offset_bottom = -44.700012
+offset_left = 214.81601
+offset_top = -59.320007
+offset_right = -38.368042
+offset_bottom = 27.299988
 mouse_filter = 2
 bbcode_enabled = true
 scroll_active = false

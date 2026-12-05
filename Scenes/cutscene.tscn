@@ -27,7 +27,7 @@ animations = [{
 "speed": 2.0
 }]
 
-[node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label")]
+[node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label", "result_image")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -39,6 +39,8 @@ grow_vertical = 2
 script = ExtResource("1_7n648")
 result_label = NodePath("ResultLabel")
 score_label = NodePath("ScoreLabel")
+result_image = NodePath("WinnerImage")
+fallback_duration = 5.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1819490030]
 layout_mode = 1
@@ -60,11 +62,6 @@ frame_progress = 0.19596225
 position = Vector2(964, 547)
 texture = ExtResource("3_jd5kf")
 
-[node name="WinnerArt" type="Control" parent="." unique_id=1429142700]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
 [node name="ScoreLabel" type="Label" parent="." unique_id=1629897205]
 layout_mode = 0
 offset_right = 40.0
@@ -76,8 +73,23 @@ anchors_preset = -1
 anchor_top = 0.77800006
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 38.0
 offset_top = -0.24005127
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 100
 vertical_alignment = 1
+
+[node name="WinnerImage" type="TextureRect" parent="." unique_id=683169308]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1088.0
+offset_top = 44.0
+offset_right = -89.0
+offset_bottom = -311.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 2
+stretch_mode = 5
