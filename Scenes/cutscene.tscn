@@ -2,7 +2,30 @@
 
 [ext_resource type="Script" uid="uid://d3wbyxbgj6c3p" path="res://Scripts/cutsceneManager.gd" id="1_7n648"]
 [ext_resource type="Texture2D" uid="uid://bismyhf62lmvm" path="res://Assets/IMG_0386.PNG" id="2_vlwh7"]
+[ext_resource type="Texture2D" uid="uid://bjfwo83com332" path="res://Assets/IMG_0379.PNG" id="3_iy4n7"]
 [ext_resource type="Texture2D" uid="uid://dgggjmt3m62qi" path="res://Assets/IMG_0385.PNG" id="3_jd5kf"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j1a0j"]
+atlas = ExtResource("3_iy4n7")
+region = Rect2(0, 0, 1754, 2480)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6j7k"]
+atlas = ExtResource("3_iy4n7")
+region = Rect2(1754, 0, 1754, 2480)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4gn81"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j1a0j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6j7k")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
 
 [node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label")]
 layout_mode = 3
@@ -25,6 +48,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_vlwh7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TextureRect" unique_id=1061334782]
+position = Vector2(663, 457)
+scale = Vector2(0.5832383, 0.5832383)
+sprite_frames = SubResource("SpriteFrames_4gn81")
+autoplay = "default"
+frame_progress = 0.19596225
 
 [node name="Img0385" type="Sprite2D" parent="." unique_id=148389263]
 position = Vector2(964, 547)
