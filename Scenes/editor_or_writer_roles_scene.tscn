@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dv6ts4ilhmloc" path="res://Scripts/join_screen.gd" id="1_pkknt"]
 [ext_resource type="Texture2D" uid="uid://b7ay1x8cfmx2m" path="res://Assets/ReadyScreen.png" id="1_y7f7a"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="2_pkknt"]
 [ext_resource type="Texture2D" uid="uid://dc2hkbc4hsdgx" path="res://Assets/EditorControls.png" id="2_xsmpi"]
 [ext_resource type="Texture2D" uid="uid://dps6qtef51mun" path="res://Assets/EditorGoal.png" id="3_i86pt"]
-[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="2_pkknt"]
 
 [sub_resource type="Animation" id="Animation_y7f7a"]
 length = 0.001
@@ -115,7 +115,7 @@ color = Color(0, 0, 0, 1)
 libraries/ = SubResource("AnimationLibrary_1yvox")
 autoplay = &"transition_ready_scene"
 
-[node name="shader_blur" type="ColorRect" parent="ColorRect" unique_id=1725768610]
+[node name="ColorRect#shader_blur" type="ColorRect" parent="." unique_id=1725768610]
 material = ExtResource("2_pkknt")
 layout_mode = 1
 anchors_preset = 15
@@ -125,7 +125,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.0033776, 1.0659571)
 
-[node name="shader_blur2" type="ColorRect" parent="ColorRect" unique_id=1989490918]
+[node name="ColorRect#shader_blur2" type="ColorRect" parent="." unique_id=1989490918]
 material = ExtResource("2_pkknt")
 layout_mode = 1
 anchors_preset = 15
