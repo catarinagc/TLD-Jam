@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c5u3wy5qqlwfu" path="res://Assets/day1_1.PNG" id="2_82slq"]
 
 [sub_resource type="Animation" id="Animation_rbei4"]
-length = 0.001
+length = 1.6333333
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -42,6 +42,7 @@ _data = {
 
 [node name="DAY1" type="Control" unique_id=796931023 node_paths=PackedStringArray("animation_player")]
 layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_right = -1920.0
