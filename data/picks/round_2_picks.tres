@@ -9,7 +9,7 @@
 
 [sub_resource type="Resource" id="Resource_h6486"]
 script = ExtResource("1_2ewda")
-value = 2
+value = -1
 texture = ExtResource("2_j8rv8")
 sequence_length = 5
 metadata/_custom_type_script = "uid://daov81esdqs0j"
@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://daov81esdqs0j"
 
 [sub_resource type="Resource" id="Resource_j8rv8"]
 script = ExtResource("1_2ewda")
-value = -1
+value = 2
 texture = ExtResource("4_bqdwl")
 sequence_length = 5
 metadata/_custom_type_script = "uid://daov81esdqs0j"

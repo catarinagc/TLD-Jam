@@ -23,6 +23,21 @@ const DAY_INTROS: Array[String] = [
 	"res://Scenes/Day3_scene.tscn",	
 ]
 
+const BARS_SCENE: Array[String] = [
+	"res://Scenes/Bars1.tscn",
+	"res://Scenes/Bars2.tscn",
+	"res://Scenes/Bars3.tscn",
+]
+
+const START_MONEY := 0.1
+const START_MORALITY := 0.5
+const BAR_STEP := 0.2
+
+var money := START_MONEY
+var morality := START_MORALITY
+var prev_money := START_MONEY
+var prev_morality := START_MORALITY
+
 var rounds: Array[RoundData] = []
 var current_round := -1
 
@@ -85,6 +100,10 @@ func _reset_scores() -> void:
 	total_writer = 0
 	wins_editor = 0
 	wins_writer = 0
+	money = START_MONEY
+	morality = START_MORALITY
+	prev_money = money
+	prev_morality = morality
 	history.clear()
 
 func has_next_round() -> bool:
@@ -103,11 +122,17 @@ func finish_round(editor_score: int, writer_score: int) -> void:
 
 
 func continue_after_cutscene() -> void:
+	var idx := current_round
+	if idx >= 0 and idx < BARS_SCENE.size() and ResourceLoader.exists(BARS_SCENE[idx]):
+		get_tree().change_scene_to_file(BARS_SCENE[idx])
+	else:
+		continue_after_bars()
+
+func continue_after_bars() -> void:
 	if has_next_round():
 		_go_to_round()
 	else:
 		finish_game()
-
 
 ## Stores a round result and returns the winner.
 func record_round(editor_score: int, writer_score: int) -> Winner:
@@ -118,7 +143,16 @@ func record_round(editor_score: int, writer_score: int) -> Winner:
 	elif writer_score > editor_score:
 		winner = Winner.WRITER
 		wins_writer += 1
-
+	prev_money = money
+	prev_morality = morality
+	
+	match winner:
+		Winner.EDITOR:
+			money = clampf(money + BAR_STEP, 0.0, 1.0)
+			morality = clampf(morality - BAR_STEP, 0.0, 1.0)
+		Winner.WRITER:
+			money = clampf(money - BAR_STEP, 0.0, 1.0)
+			morality = clampf(morality + BAR_STEP, 0.0, 1.0)
 	total_editor += editor_score
 	total_writer += writer_score
 	history.append({"editor": editor_score, "writer": writer_score, "winner": winner})

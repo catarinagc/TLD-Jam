@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://c1lnw4k483osa"]
+
+[ext_resource type="Texture2D" uid="uid://bb0cw5shl507e" path="res://Assets/day3_2.PNG" id="1_iqwgh"]
+[ext_resource type="Script" uid="uid://7dc8gwnpun7x" path="res://Scripts/bars.gd" id="1_vy68s"]
+[ext_resource type="Texture2D" uid="uid://cl3ot8np7x1fw" path="res://Assets/MoneyFull.png" id="2_vy68s"]
+[ext_resource type="Texture2D" uid="uid://4sheocv56tlo" path="res://Assets/MoralityEmpty.png" id="3_3vpdw"]
+[ext_resource type="Texture2D" uid="uid://besjrfxvtgxi5" path="res://Assets/MoralityFull.png" id="4_mxtnm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_63ri6"]
+load_path = "res://.godot/imported/MoneyEmpty.png-20a0c3d177bfbcb81ff4e7dd439eb6f1.ctex"
+
+[node name="Bars3" type="Control" unique_id=2130475535 node_paths=PackedStringArray("money_bar", "morality_bar")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_vy68s")
+money_bar = NodePath("MoneyBar")
+morality_bar = NodePath("MoralityBar")
+
+[node name="Background" type="TextureRect" parent="." unique_id=50881351]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_iqwgh")
+
+[node name="MoneyBar" type="TextureProgressBar" parent="." unique_id=319976497]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -530.0
+offset_top = 189.0
+offset_right = 1522.0
+offset_bottom = 595.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+max_value = 1.0
+step = 0.001
+texture_under = SubResource("CompressedTexture2D_63ri6")
+texture_progress = ExtResource("2_vy68s")
+
+[node name="MoralityBar" type="TextureProgressBar" parent="." unique_id=1011885275]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -530.0
+offset_top = -116.0
+offset_right = 1522.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+max_value = 1.0
+step = 0.001
+value = 0.5
+texture_under = ExtResource("3_3vpdw")
+texture_progress = ExtResource("4_mxtnm")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=870147368]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 100.0
+offset_bottom = 271.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 100
+text = "Article Finished"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoneyText" type="RichTextLabel" parent="." unique_id=1478772666]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 612.0
+offset_bottom = 783.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 100
+text = "Monetary Funds"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoralityText" type="RichTextLabel" parent="." unique_id=1482730597]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 291.0
+offset_bottom = 462.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 100
+text = "Morality"
+horizontal_alignment = 1
+vertical_alignment = 1

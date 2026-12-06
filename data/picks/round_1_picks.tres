@@ -9,13 +9,13 @@
 
 [sub_resource type="Resource" id="Resource_ogevp"]
 script = ExtResource("1_j1nyj")
-value = 2
+value = -1
 texture = ExtResource("2_530cd")
 metadata/_custom_type_script = "uid://daov81esdqs0j"
 
 [sub_resource type="Resource" id="Resource_nbx8s"]
 script = ExtResource("1_j1nyj")
-value = -1
+value = 2
 texture = ExtResource("3_530cd")
 metadata/_custom_type_script = "uid://daov81esdqs0j"
 
