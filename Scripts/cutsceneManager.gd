@@ -1,6 +1,5 @@
 extends Control
 
-@export var animation_player: AnimationPlayer
 @export var result_label: Label
 @export var score_label: Label
 @export var result_image: TextureRect
@@ -51,18 +50,6 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_age += delta
-
-
-func _input(event: InputEvent) -> void:
-	#if _age < skip_after:
-		#return
-	#var is_a = event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_A
-	#var is_key = event is InputEventKey and event.pressed and not event.echo \
-			#and event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]
-	#if is_a or is_key:
-		#_finish()
-	pass
-
 
 func _finish() -> void:
 	if _done:

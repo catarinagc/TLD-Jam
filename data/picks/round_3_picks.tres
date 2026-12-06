@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="PickData" format=3 uid="uid://dtldt343t183d"]
+
+[ext_resource type="Script" uid="uid://daov81esdqs0j" path="res://Scripts/optionData.gd" id="1_x5uhu"]
+[ext_resource type="Script" uid="uid://chb67c73iy2cy" path="res://Scripts/pickData.gd" id="2_ock6r"]
+[ext_resource type="Texture2D" uid="uid://ba3el2mmoq627" path="res://Assets/round3/LynxGoodForEditor.png" id="2_pr4xv"]
+[ext_resource type="Texture2D" uid="uid://dpiq3bujtrkrb" path="res://Assets/round3/LynxMidKawaii.png" id="3_a8v6y"]
+[ext_resource type="Texture2D" uid="uid://byaownbmvmioo" path="res://Assets/round3/LynxBadforEditor.png" id="4_7g0er"]
+
+[sub_resource type="Resource" id="Resource_asvhl"]
+script = ExtResource("1_x5uhu")
+value = 2
+texture = ExtResource("2_pr4xv")
+sequence_length = 7
+metadata/_custom_type_script = "uid://daov81esdqs0j"
+
+[sub_resource type="Resource" id="Resource_jf6r8"]
+script = ExtResource("1_x5uhu")
+value = 0
+texture = ExtResource("3_a8v6y")
+sequence_length = 7
+metadata/_custom_type_script = "uid://daov81esdqs0j"
+
+[sub_resource type="Resource" id="Resource_qmuov"]
+script = ExtResource("1_x5uhu")
+value = -1
+texture = ExtResource("4_7g0er")
+sequence_length = 7
+metadata/_custom_type_script = "uid://daov81esdqs0j"
+
+[sub_resource type="Resource" id="Resource_nfxgp"]
+script = ExtResource("1_x5uhu")
+value = 2
+text = "Improvement"
+sequence_length = 7
+metadata/_custom_type_script = "uid://daov81esdqs0j"
+
+[sub_resource type="Resource" id="Resource_vmc8g"]
+script = ExtResource("1_x5uhu")
+value = 0
+text = "Cute"
+sequence_length = 7
+metadata/_custom_type_script = "uid://daov81esdqs0j"
+
+[sub_resource type="Resource" id="Resource_xpooo"]
+script = ExtResource("1_x5uhu")
+value = -1
+text = "Endangered"
+sequence_length = 7
+metadata/_custom_type_script = "uid://daov81esdqs0j"
+
+[resource]
+script = ExtResource("2_ock6r")
+editor_options = Array[ExtResource("1_x5uhu")]([SubResource("Resource_asvhl"), SubResource("Resource_jf6r8"), SubResource("Resource_qmuov")])
+writer_options = Array[ExtResource("1_x5uhu")]([SubResource("Resource_nfxgp"), SubResource("Resource_vmc8g"), SubResource("Resource_xpooo")])
+metadata/_custom_type_script = "uid://chb67c73iy2cy"

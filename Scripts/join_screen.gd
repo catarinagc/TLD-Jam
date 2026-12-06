@@ -1,58 +1,60 @@
 extends Control
 
-@export var editor_label: Label
+signal closed
+
+@export var status_label: Label
 @export var writer_label: Label
 @export var hint_label: Label
-
-var editor_device := -1
+@export var back_button: Button
 
 
 func _ready() -> void:
-	Input.joy_connection_changed.connect(_on_joy_connection_changed)
+	Input.joy_connection_changed.connect(func(_d, _c): _refresh())
+	back_button.pressed.connect(close)
+	visibility_changed.connect(func(): set_process_input(is_visible_in_tree()))
+	set_process_input(false)
 	_refresh()
 
 
-func _input(event: InputEvent) -> void:
-	if event is InputEventJoypadButton and event.pressed:
-		match event.button_index:
-			JOY_BUTTON_A:
-				# First controller to press A becomes the editor; others are ignored.
-				if editor_device == -1:
-					editor_device = event.device
-					_refresh()
-			JOY_BUTTON_B:
-				if event.device == editor_device:
-					editor_device = -1
-					_refresh()
-			JOY_BUTTON_START:
-				if event.device == editor_device:
-					_start()
+func open() -> void:
+	_refresh()
+	show()
 
+
+func close() -> void:
+	hide()
+	closed.emit()
+
+
+func _input(event: InputEvent) -> void:
+	var start := false
+	if event is InputEventJoypadButton and event.pressed:
+		if event.button_index == JOY_BUTTON_START or event.button_index == JOY_BUTTON_A:
+			start = true
+		elif event.button_index == JOY_BUTTON_B:
+			close()
 	elif event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER]:
-			_start()
+		match event.physical_keycode:
+			KEY_ENTER, KEY_KP_ENTER: start = true
+			KEY_ESCAPE: close()
+	if start:
+		_start()
 
 
 func _start() -> void:
-	if editor_device == -1:
+	var pads := Input.get_connected_joypads()
+	if pads.is_empty():
 		return
-	GameManager.assign_editor_controller(editor_device)
+	GameManager.assign_editor_controller(pads[0])
 	GameManager.start_game()
 
 
-# If the editor's controller is unplugged, free the slot.
-func _on_joy_connection_changed(device: int, connected: bool) -> void:
-	if not connected and device == editor_device:
-		editor_device = -1
-		_refresh()
-
-
 func _refresh() -> void:
-	if editor_device == -1:
-		editor_label.text = "EDITOR (controller)\nPress A to join"
-		hint_label.text = "Editor: press A on your controller"
+	var pads := Input.get_connected_joypads()
+	if pads.is_empty():
+		status_label.text = "EDITOR (controller)\nPlug in a controller"
+		hint_label.text = "Waiting for a controller...   (B / ESC to go back)"
 	else:
-		editor_label.text = "EDITOR (controller)\n%s" % Input.get_joy_name(editor_device)
-		hint_label.text = "Press START on the controller or ENTER to begin  (B to leave)"
-
+		status_label.text = "EDITOR (controller)\n%s" % Input.get_joy_name(pads[0])
+		hint_label.text = "Press START or ENTER to begin   (B / ESC to go back)"
 	writer_label.text = "WRITER (keyboard)\nArrows + WASD + SPACE"

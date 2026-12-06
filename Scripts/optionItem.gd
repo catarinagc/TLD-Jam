@@ -9,11 +9,18 @@ extends PanelContainer
 @onready var word: Label = $Word
 @export var image_size := Vector2(140, 100)
 
+@export_group("Selection outline")
+@export var outline_color := Color(0.922, 0.929, 0.153, 1.0)
+@export var outline_width := 4
+@export var outline_corner_radius := 8
+@export var outline_margin := 0 
+
 var _background: TextureRect
 var _overlay: TextureRect
 var _selected := false
 var _taken := false
 
+var _outline: Panel
 
 func _ready() -> void:
 	add_theme_stylebox_override("panel", StyleBoxEmpty.new())
@@ -29,7 +36,10 @@ func _ready() -> void:
 	word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_build_art_layers()
 
-
+func set_selected(on: bool) -> void:
+	_selected = on
+	_outline.visible = on
+	_refresh()
 
 func _build_art_layers() -> void:
 	_background = TextureRect.new()
@@ -58,6 +68,24 @@ func _build_art_layers() -> void:
 	_overlay.offset_bottom = overlay_margin + overlay_size.y
 	_overlay.hide()
 	layer.add_child(_overlay)
+	
+	_outline = Panel.new()
+	_outline.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_outline.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_outline.offset_left = outline_margin
+	_outline.offset_top = outline_margin
+	_outline.offset_right = -outline_margin
+	_outline.offset_bottom = -outline_margin
+
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0, 0, 0, 0)          # transparent fill: border only
+	style.border_color = outline_color
+	style.set_border_width_all(outline_width)
+	style.set_corner_radius_all(outline_corner_radius)
+	_outline.add_theme_stylebox_override("panel", style)
+
+	_outline.hide()
+	add_child(_outline)
 
 
 func setup(data: OptionData, default_background: Texture2D = null, default_overlay: Texture2D = null) -> void:
@@ -80,12 +108,6 @@ func setup(data: OptionData, default_background: Texture2D = null, default_overl
 
 	_refresh()
 
-
-func set_selected(on: bool) -> void:
-	_selected = on
-	_refresh()
-
-
 func set_taken(on: bool) -> void:
 	_taken = on
 	_refresh()
@@ -95,6 +117,6 @@ func _refresh() -> void:
 	if _taken:
 		modulate = Color(0.35, 0.35, 0.35, 0.7)
 	elif _selected:
-		modulate = Color(1.0, 1.0, 0.5)
+		modulate = Color.WHITE
 	else:
 		modulate = Color(0.75, 0.75, 0.75)
