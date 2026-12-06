@@ -65,7 +65,7 @@ _data = {
 &"reporter_anim": SubResource("Animation_j1a0j")
 }
 
-[node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label")]
+[node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label", "result_image")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -77,6 +77,7 @@ grow_vertical = 2
 script = ExtResource("1_7n648")
 result_label = NodePath("ResultLabel")
 score_label = NodePath("ScoreLabel")
+result_image = NodePath("ResultImage")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1819490030]
 layout_mode = 1
@@ -100,13 +101,8 @@ libraries/ = SubResource("AnimationLibrary_j6j7k")
 autoplay = &"reporter_anim"
 
 [node name="Img0385" type="Sprite2D" parent="." unique_id=148389263]
-position = Vector2(964, 547)
+position = Vector2(961, 547)
 texture = ExtResource("3_jd5kf")
-
-[node name="WinnerArt" type="Control" parent="." unique_id=1429142700]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1629897205]
 layout_mode = 0
@@ -124,3 +120,17 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/font_size = 100
 vertical_alignment = 1
+
+[node name="ResultImage" type="TextureRect" parent="." unique_id=2136845912]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1029.0
+offset_top = 127.0
+offset_right = -35.0
+offset_bottom = -329.0
+grow_horizontal = 0
+grow_vertical = 2
+expand_mode = 3
+stretch_mode = 5
