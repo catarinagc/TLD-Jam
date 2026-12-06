@@ -2,6 +2,43 @@
 
 [ext_resource type="Texture2D" uid="uid://b7ay1x8cfmx2m" path="res://Assets/ReadyScreen.png" id="1_y7f7a"]
 
+[sub_resource type="Animation" id="Animation_y7f7a"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_pkknt"]
+resource_name = "transition_ready_scene"
+length = 1.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.11265639, 0.11265639),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-2.9999998, -1096)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1yvox"]
+_data = {
+&"RESET": SubResource("Animation_y7f7a"),
+&"transition_ready_scene": SubResource("Animation_pkknt")
+}
+
 [node name="editor or writer roles_scene" type="Node2D" unique_id=924366899]
 
 [node name="ReadyScreen" type="Sprite2D" parent="." unique_id=1088708869]
@@ -27,3 +64,13 @@ rotation = 0.10471976
 theme_override_colors/font_color = Color(0.40213498, 0.63394177, 0.66389716, 1)
 theme_override_font_sizes/font_size = 240
 text = "READY?"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=861221835]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(48.24, 27.175)
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=2098980891]
+libraries/ = SubResource("AnimationLibrary_1yvox")
+autoplay = &"transition_ready_scene"
