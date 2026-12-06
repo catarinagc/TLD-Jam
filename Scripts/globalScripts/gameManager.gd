@@ -7,9 +7,10 @@ enum Winner { EDITOR, WRITER, TIE }
 signal round_recorded(round_index: int, winner: Winner)
 signal game_finished(winner: Winner)
 
-const GAME_SCENE := "res://scenes/game.tscn"
-const CUTSCENE_SCENE := "res://scenes/cutscene.tscn"
-const RESULTS_SCENE := "res://scenes/results.tscn"
+const GAME_SCENE := "res://Scenes/game.tscn"
+const CUTSCENE_SCENE := "res://Scenes/cutscene.tscn"
+const RESULTS_SCENE := "res://Scenes/results.tscn"
+const INIT_CUTSCENE := "res://Scenes/cutscene_inicial.tscn"
 
 const ROUND_PATHS: Array[String] = [
 	"res://data/rounds/round_01.tres",
@@ -75,6 +76,8 @@ func assign_editor_controller(device: int) -> void:
 func devices_ready() -> bool:
 	return editor_device >= 0
 
+func play_init_cutscene() -> void:
+	get_tree().change_scene_to_file(INIT_CUTSCENE)
 
 func start_game() -> void:
 	if not devices_ready():
@@ -108,7 +111,6 @@ func _reset_scores() -> void:
 
 func has_next_round() -> bool:
 	return current_round + 1 < rounds.size()
-
 
 func next_round() -> RoundData:
 	current_round += 1

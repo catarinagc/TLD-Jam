@@ -46,7 +46,7 @@ func _start() -> void:
 	if pads.is_empty():
 		return
 	GameManager.assign_editor_controller(pads[0])
-	GameManager.start_game()
+	GameManager.play_init_cutscene()
 
 
 func _refresh() -> void:
