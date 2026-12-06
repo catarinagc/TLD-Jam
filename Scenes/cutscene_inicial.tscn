@@ -129,6 +129,42 @@ tracks/9/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("QuitButton:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("StartButton:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("SettingsButton:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
 
 [sub_resource type="Animation" id="Animation_r0u2l"]
 resource_name = "cutscene_inicial"
@@ -253,12 +289,54 @@ tracks/9/keys = {
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("QuitButton:modulate")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.05, 0.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("StartButton:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0.05, 0.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("SettingsButton:modulate")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.05, 0.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_v0nk6"]
 _data = {
 &"RESET": SubResource("Animation_4xyoe"),
 &"cutscene_inicial": SubResource("Animation_r0u2l")
 }
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_f6j7a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jfpoo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dbwu6"]
 
 [node name="cutscene_inicial" type="Node2D" unique_id=1907465715]
 
@@ -300,3 +378,48 @@ texture = ExtResource("6_f6j7a")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=921591999]
 libraries/ = SubResource("AnimationLibrary_v0nk6")
 autoplay = &"cutscene_inicial"
+
+[node name="StartButton" type="Button" parent="." unique_id=1853583382]
+offset_left = 1189.0
+offset_top = 511.0
+offset_right = 1349.0
+offset_bottom = 600.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.8352941, 0.10980392, 0.047058824, 1)
+theme_override_colors/font_hover_color = Color(0.8352941, 0.10980392, 0.047058824, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_f6j7a")
+disabled = true
+text = "PLAY"
+flat = true
+
+[node name="SettingsButton" type="Button" parent="." unique_id=971063310]
+offset_left = 957.0
+offset_top = 757.0
+offset_right = 1150.0
+offset_bottom = 846.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.8352941, 0.10980392, 0.047058824, 1)
+theme_override_colors/font_hover_color = Color(0.8352941, 0.10980392, 0.047058824, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_jfpoo")
+disabled = true
+text = "SETTINGS"
+flat = true
+
+[node name="QuitButton" type="Button" parent="." unique_id=1810620473]
+offset_left = 1182.0
+offset_top = 936.0
+offset_right = 1289.0
+offset_bottom = 1015.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0.8352941, 0.10980392, 0.047058824, 1)
+theme_override_colors/font_hover_color = Color(0.8352941, 0.10980392, 0.047058824, 1)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 70
+theme_override_styles/focus = SubResource("StyleBoxEmpty_dbwu6")
+disabled = true
+text = "QUIT !"
+flat = true
