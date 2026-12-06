@@ -17,12 +17,13 @@ func _ready() -> void:
 	start_button.pressed.connect(_on_start_clicked)
 	settings_button.pressed.connect(_on_settings_clicked)
 	quit_button.pressed.connect(_on_quit_clicked)
-	join_panel.closed.connect(_close_panel.bind(start_button))
+	#join_panel.closed.connect(_close_panel.bind(start_button))
 	settings_menu.closed.connect(_close_panel.bind(settings_button))
 	start_button.grab_focus()
 
 func _on_start_clicked() -> void:
-	_open_panel(join_panel)
+	#_open_panel(join_panel)
+	GameManager.play_init_cutscene()
 
 
 func _on_settings_clicked() -> void:

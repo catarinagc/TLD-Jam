@@ -12,6 +12,7 @@ const CUTSCENE_SCENE := "res://Scenes/cutscene.tscn"
 const RESULTS_SCENE := "res://Scenes/results.tscn"
 const INIT_CUTSCENE := "res://Scenes/cutscene_inicial.tscn"
 const START_MENU := "res://Scenes/start_menu.tscn"
+const HOW_TO_PLAY := "res://Scenes/editor_or_writer_roles_scene.tscn"
 
 const ROUND_PATHS: Array[String] = [
 	"res://data/rounds/round_01.tres",
@@ -79,6 +80,9 @@ func devices_ready() -> bool:
 
 func play_init_cutscene() -> void:
 	get_tree().change_scene_to_file(INIT_CUTSCENE)
+
+func showHowToPlay():
+	get_tree().change_scene_to_file(HOW_TO_PLAY)
 
 func start_game() -> void:
 	if not devices_ready():

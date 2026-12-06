@@ -13,7 +13,8 @@ func _ready() -> void:
 	_finish()
 
 func _finish() -> void:
-	GameManager.start_game()
+	GameManager.showHowToPlay()
+	#GameManager.start_game()
 
 func _process(delta: float) -> void:
 	_age += delta

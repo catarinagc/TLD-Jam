@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://bchaxw21o66y6"]
 
+[ext_resource type="Script" uid="uid://dv6ts4ilhmloc" path="res://Scripts/join_screen.gd" id="1_pkknt"]
 [ext_resource type="Texture2D" uid="uid://b7ay1x8cfmx2m" path="res://Assets/ReadyScreen.png" id="1_y7f7a"]
+[ext_resource type="Texture2D" uid="uid://dc2hkbc4hsdgx" path="res://Assets/EditorControls.png" id="2_xsmpi"]
+[ext_resource type="Texture2D" uid="uid://dps6qtef51mun" path="res://Assets/EditorGoal.png" id="3_i86pt"]
 
 [sub_resource type="Animation" id="Animation_y7f7a"]
 length = 0.001
@@ -39,38 +42,74 @@ _data = {
 &"transition_ready_scene": SubResource("Animation_pkknt")
 }
 
-[node name="editor or writer roles_scene" type="Node2D" unique_id=924366899]
+[node name="editor or writer roles_scene" type="Control" unique_id=1776657705 node_paths=PackedStringArray("screen_3")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pkknt")
+screen_3 = NodePath("screen3")
 
-[node name="ReadyScreen" type="Sprite2D" parent="." unique_id=1088708869]
-position = Vector2(958, 543)
+[node name="screen1" type="TextureRect" parent="." unique_id=2060486849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_xsmpi")
+
+[node name="screen2" type="TextureRect" parent="." unique_id=1227097580]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_i86pt")
+
+[node name="screen3" type="TextureRect" parent="." unique_id=2133281757]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_y7f7a")
 
-[node name="READY_editor" type="Button" parent="." unique_id=1901914174]
+[node name="READY_editor" type="Button" parent="screen3" unique_id=1901914174]
+layout_mode = 0
 offset_left = 773.00006
 offset_top = 729.0
 offset_right = 1250.0
 offset_bottom = 976.0
 rotation = -0.10471976
-theme_override_colors/font_color = Color(0.9798544, 0.32710958, 0.3654131, 1)
+theme_override_colors/font_pressed_color = Color(0.9798544, 0.32710958, 0.3654131, 1)
 theme_override_font_sizes/font_size = 240
 text = "READY?"
 
-[node name="READY-writer" type="Button" parent="." unique_id=1114143828]
+[node name="READY-writer" type="Button" parent="screen3" unique_id=1114143828]
+layout_mode = 0
 offset_left = 645.0
 offset_top = 155.0
 offset_right = 1122.0
 offset_bottom = 402.0
 rotation = 0.10471976
-theme_override_colors/font_color = Color(0.40213498, 0.63394177, 0.66389716, 1)
+theme_override_colors/font_pressed_color = Color(0.40213498, 0.63394177, 0.66389716, 1)
 theme_override_font_sizes/font_size = 240
 text = "READY?"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=861221835]
+[node name="HideImage" type="ColorRect" parent="." unique_id=861221835]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(48.24, 27.175)
 color = Color(0, 0, 0, 1)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=2098980891]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HideImage" unique_id=2098980891]
 libraries/ = SubResource("AnimationLibrary_1yvox")
 autoplay = &"transition_ready_scene"
