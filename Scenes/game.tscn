@@ -232,10 +232,10 @@ size_flags_horizontal = 3
 
 [node name="TextureRect" type="TextureRect" parent="EditorArea/MarginContainer/HBox/Slot" unique_id=80519199]
 layout_mode = 0
-offset_left = 397.0
-offset_top = 134.0
-offset_right = 656.0
-offset_bottom = 348.0
+offset_left = 297.0
+offset_top = 60.0
+offset_right = 643.14014
+offset_bottom = 346.0
 expand_mode = 1
 stretch_mode = 5
 

@@ -1,0 +1,302 @@
+[gd_scene format=3 uid="uid://dea74sogeaqqs"]
+
+[ext_resource type="Texture2D" uid="uid://b21pcthsgqk86" path="res://Assets/Pág_1.png" id="1_1yc0h"]
+[ext_resource type="Texture2D" uid="uid://j1h1i10vkume" path="res://Assets/Pág_2.png" id="2_f6j7a"]
+[ext_resource type="Texture2D" uid="uid://dhsk1f672j7e0" path="res://Assets/Pág_3.png" id="3_jfpoo"]
+[ext_resource type="Texture2D" uid="uid://ybq33gtob3wq" path="res://Assets/Pág_4.png" id="4_dbwu6"]
+[ext_resource type="Texture2D" uid="uid://badsxwx1u17pi" path="res://Assets/VS.png" id="5_4hvly"]
+[ext_resource type="Texture2D" uid="uid://dhfvqfkb6354p" path="res://Assets/Menu_.PNG" id="6_f6j7a"]
+
+[sub_resource type="Animation" id="Animation_4xyoe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pág1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pág1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(945, 547)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pág2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pág3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pág4:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pág4:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Vs:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Vs:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Vs:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Menu:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r0u2l"]
+resource_name = "cutscene_inicial"
+length = 20.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Pág1:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.1666666, 1.5866666, 2.7333333, 3.0666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Pág1:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.1666666, 1.5666666),
+"transitions": PackedFloat32Array(0.6597539, 0.6597539),
+"update": 0,
+"values": [Vector2(945, 1179), Vector2(945, 547)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Pág2:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.2966666, 3.5766668, 6.49229, 6.8266664),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Pág3:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(7.2358203, 7.7166667, 10.529903, 10.919903),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Pág4:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(11.529903, 11.879903, 14.049657, 14.479657),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Pág4:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(11.400001, 11.8),
+"transitions": PackedFloat32Array(0.6830201, 0.6830201),
+"update": 0,
+"values": [Vector2(-0.075, -0.075), Vector2(1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Vs:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(12.089903, 12.366667),
+"transitions": PackedFloat32Array(0.29730183, 0.29730183),
+"update": 0,
+"values": [Vector2(6.005, 6.005), Vector2(1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Vs:modulate")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(12.133333, 12.263333, 14.049657, 14.479657),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Vs:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(12.066667, 12.366667),
+"transitions": PackedFloat32Array(0.25000003, 0.25000003),
+"update": 0,
+"values": [-0.7853982, 0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Menu:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.57),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v0nk6"]
+_data = {
+&"RESET": SubResource("Animation_4xyoe"),
+&"cutscene_inicial": SubResource("Animation_r0u2l")
+}
+
+[node name="cutscene_inicial" type="Node2D" unique_id=1907465715]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2089674113]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(48.615005, 27.295)
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Pág1" type="Sprite2D" parent="." unique_id=753468537]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(945, 547)
+texture = ExtResource("1_1yc0h")
+
+[node name="Pág2" type="Sprite2D" parent="." unique_id=897897180]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(938, 550)
+texture = ExtResource("2_f6j7a")
+
+[node name="Pág3" type="Sprite2D" parent="." unique_id=1706861352]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(931, 537)
+texture = ExtResource("3_jfpoo")
+
+[node name="Pág4" type="Sprite2D" parent="." unique_id=908982906]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(964, 563)
+texture = ExtResource("4_dbwu6")
+
+[node name="Vs" type="Sprite2D" parent="." unique_id=1064951398]
+position = Vector2(965, 614)
+texture = ExtResource("5_4hvly")
+
+[node name="Menu" type="Sprite2D" parent="." unique_id=1351284983]
+position = Vector2(974, 545)
+texture = ExtResource("6_f6j7a")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=921591999]
+libraries/ = SubResource("AnimationLibrary_v0nk6")
+autoplay = &"cutscene_inicial"

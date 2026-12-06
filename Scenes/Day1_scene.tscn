@@ -55,30 +55,31 @@ libraries/ = SubResource("AnimationLibrary_acm68")
 autoplay = &"day1_anim"
 
 [node name="Label" type="Label" parent="." unique_id=1794808307]
-offset_left = 832.0
-offset_top = 425.0
-offset_right = 1018.0
-offset_bottom = 668.0
+offset_left = 780.0
+offset_top = 376.0
+offset_right = 1151.0
+offset_bottom = 857.0
 theme_override_colors/font_color = Color(0.21830633, 4.813075e-08, 0.11190053, 1)
-theme_override_font_sizes/font_size = 120
+theme_override_font_sizes/font_size = 190
 text = "DAY 1
 "
 
-[node name="Label2" type="Label" parent="." unique_id=1172956216]
-offset_left = 783.0
-offset_top = 548.0
-offset_right = 1123.0
-offset_bottom = 638.0
+[node name="Label2" type="Label" parent="Label" unique_id=1172956216]
+layout_mode = 0
+offset_left = -96.0
+offset_top = 160.0
+offset_right = 245.0
+offset_bottom = 329.0
 theme_override_colors/font_color = Color(0.21960784, 0, 0.11372549, 1)
-theme_override_font_sizes/font_size = 80
+theme_override_font_sizes/font_size = 150
 text = "THEME: "
 
-[node name="Label" type="Label" parent="Label2" unique_id=627615384]
+[node name="Label" type="Label" parent="Label/Label2" unique_id=627615384]
 layout_mode = 0
-offset_left = 159.0
-offset_top = -6.0
-offset_right = 318.0
-offset_bottom = 84.0
+offset_left = 294.0
+offset_top = -3.0
+offset_right = 683.0
+offset_bottom = 216.0
 theme_override_colors/font_color = Color(0.9174102, 0.04478635, 0, 1)
-theme_override_font_sizes/font_size = 90
+theme_override_font_sizes/font_size = 155
 text = "AI IS..."
