@@ -94,7 +94,7 @@ func _go_to_round() -> void:
 ## Called by the intro scene when it ends.
 func finish_intro() -> void:
 	get_tree().change_scene_to_file(GAME_SCENE)   # RoundManager calls next_round() here
-	
+
 func _reset_scores() -> void:
 	total_editor = 0
 	total_writer = 0
