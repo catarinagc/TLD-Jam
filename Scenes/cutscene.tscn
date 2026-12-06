@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bismyhf62lmvm" path="res://Assets/IMG_0386.PNG" id="2_vlwh7"]
 [ext_resource type="Texture2D" uid="uid://bjfwo83com332" path="res://Assets/IMG_0379.PNG" id="3_iy4n7"]
 [ext_resource type="Texture2D" uid="uid://dgggjmt3m62qi" path="res://Assets/IMG_0385.PNG" id="3_jd5kf"]
+[ext_resource type="Texture2D" uid="uid://cehnaiyrosbnp" path="res://Assets/day2_1.PNG" id="5_j1a0j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1a0j"]
 atlas = ExtResource("3_iy4n7")
@@ -63,6 +64,66 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_iy4n7"),
 &"reporter_anim": SubResource("Animation_j1a0j")
+}
+
+[sub_resource type="Animation" id="Animation_j6j7k"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-255, -139)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_20k8y"]
+resource_name = "breakingnews_cloud_anim"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.96666664),
+"transitions": PackedFloat32Array(0.57434916, 0.57434916),
+"update": 0,
+"values": [Vector2(-696, -382), Vector2(252, 1055)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.43333334, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k6rhx"]
+_data = {
+&"RESET": SubResource("Animation_j6j7k"),
+&"breakingnews_cloud_anim": SubResource("Animation_20k8y")
 }
 
 [node name="Cutscene" type="Control" unique_id=2069341748 node_paths=PackedStringArray("result_label", "score_label", "result_image")]
@@ -134,3 +195,12 @@ grow_horizontal = 0
 grow_vertical = 2
 expand_mode = 3
 stretch_mode = 5
+
+[node name="Day21" type="Sprite2D" parent="." unique_id=1420932800]
+position = Vector2(-255, -139)
+scale = Vector2(2.73, 2.73)
+texture = ExtResource("5_j1a0j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Day21" unique_id=1933857623]
+libraries/ = SubResource("AnimationLibrary_k6rhx")
+autoplay = &"breakingnews_cloud_anim"
