@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cl3ot8np7x1fw" path="res://Assets/MoneyFull.png" id="2_b1u21"]
 [ext_resource type="Texture2D" uid="uid://4sheocv56tlo" path="res://Assets/MoralityEmpty.png" id="3_ivlbb"]
 [ext_resource type="Texture2D" uid="uid://besjrfxvtgxi5" path="res://Assets/MoralityFull.png" id="4_5002y"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="6_ivlbb"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_63ri6"]
 load_path = "res://.godot/imported/MoneyEmpty.png-20a0c3d177bfbcb81ff4e7dd439eb6f1.ctex"
@@ -103,3 +104,13 @@ theme_override_font_sizes/normal_font_size = 100
 text = "Morality"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="shader_blur" type="ColorRect" parent="." unique_id=2030123998]
+material = ExtResource("6_ivlbb")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0033776, 1.0659571)
