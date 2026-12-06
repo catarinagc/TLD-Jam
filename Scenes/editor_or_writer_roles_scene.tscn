@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bchaxw21o66y6"]
 
 [ext_resource type="Texture2D" uid="uid://b7ay1x8cfmx2m" path="res://Assets/ReadyScreen.png" id="1_y7f7a"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="2_pkknt"]
 
 [sub_resource type="Animation" id="Animation_y7f7a"]
 length = 0.001
@@ -74,3 +75,23 @@ color = Color(0, 0, 0, 1)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="ColorRect" unique_id=2098980891]
 libraries/ = SubResource("AnimationLibrary_1yvox")
 autoplay = &"transition_ready_scene"
+
+[node name="shader_blur" type="ColorRect" parent="ColorRect" unique_id=1725768610]
+material = ExtResource("2_pkknt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0033776, 1.0659571)
+
+[node name="shader_blur2" type="ColorRect" parent="ColorRect" unique_id=1989490918]
+material = ExtResource("2_pkknt")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0033776, 1.0659571)

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqc3e6gywswqm" path="res://Scripts/day_scene.gd" id="1_82slq"]
 [ext_resource type="Texture2D" uid="uid://culkwvqfhoi67" path="res://Assets/day1_2.PNG" id="1_eb05a"]
 [ext_resource type="Texture2D" uid="uid://c5u3wy5qqlwfu" path="res://Assets/day1_1.PNG" id="2_82slq"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="4_rbei4"]
 
 [sub_resource type="Animation" id="Animation_rbei4"]
 length = 1.6333333
@@ -148,3 +149,17 @@ offset_bottom = 84.0
 theme_override_colors/font_color = Color(0.9174102, 0.04478635, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "AI IS..."
+
+[node name="shader_blur" type="ColorRect" parent="Label2" unique_id=1438358260]
+material = ExtResource("4_rbei4")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -783.0
+offset_top = -548.0
+offset_right = -783.0
+offset_bottom = -548.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5.6799994, 11.96)

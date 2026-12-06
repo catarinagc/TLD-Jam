@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://bjfwo83com332" path="res://Assets/IMG_0379.PNG" id="3_iy4n7"]
 [ext_resource type="Texture2D" uid="uid://dgggjmt3m62qi" path="res://Assets/IMG_0385.PNG" id="3_jd5kf"]
 [ext_resource type="Texture2D" uid="uid://cehnaiyrosbnp" path="res://Assets/day2_1.PNG" id="5_j1a0j"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="6_j6j7k"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j1a0j"]
 atlas = ExtResource("3_iy4n7")
@@ -204,3 +205,12 @@ texture = ExtResource("5_j1a0j")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Day21" unique_id=1933857623]
 libraries/ = SubResource("AnimationLibrary_k6rhx")
 autoplay = &"breakingnews_cloud_anim"
+
+[node name="shader_blur" type="ColorRect" parent="." unique_id=1097070408]
+material = ExtResource("6_j6j7k")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
