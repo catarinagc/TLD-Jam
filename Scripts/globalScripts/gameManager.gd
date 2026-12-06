@@ -11,6 +11,7 @@ const GAME_SCENE := "res://Scenes/game.tscn"
 const CUTSCENE_SCENE := "res://Scenes/cutscene.tscn"
 const RESULTS_SCENE := "res://Scenes/results.tscn"
 const INIT_CUTSCENE := "res://Scenes/cutscene_inicial.tscn"
+const START_MENU := "res://Scenes/start_menu.tscn"
 
 const ROUND_PATHS: Array[String] = [
 	"res://data/rounds/round_01.tres",
@@ -170,5 +171,6 @@ func get_overall_winner() -> Winner:
 
 
 func finish_game() -> void:
-	game_finished.emit(get_overall_winner())
-	get_tree().change_scene_to_file(RESULTS_SCENE)
+	get_tree().change_scene_to_file(START_MENU)
+	#game_finished.emit(get_overall_winner())
+	#get_tree().change_scene_to_file(RESULTS_SCENE)

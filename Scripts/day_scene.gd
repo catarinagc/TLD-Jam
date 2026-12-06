@@ -15,7 +15,6 @@ func _ready() -> void:
 		await animation_player.animation_finished
 	_finish()
 
-
 func _process(delta: float) -> void:
 	_age += delta
 
