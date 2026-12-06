@@ -45,7 +45,7 @@ metadata/_custom_type_script = "uid://daov81esdqs0j"
 [sub_resource type="Resource" id="Resource_iboas"]
 script = ExtResource("1_2ewda")
 value = -1
-text = "Investment"
+text = "Affordable"
 sequence_length = 5
 metadata/_custom_type_script = "uid://daov81esdqs0j"
 

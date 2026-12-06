@@ -10,8 +10,8 @@
 [resource]
 script = ExtResource("2_d7qo5")
 title = "Housing is…."
-duration = 15.0
+duration = 20.0
 picks = Array[ExtResource("1_i1fhk")]([ExtResource("5_ajaph")])
 finalTitles = Array[String](["Housing is more affordable than ever!", "Housing is scarce and overpriced", "Housing is a profitable market"])
-finalImages = Array[Texture2D]([ExtResource("1_2itwn"), ExtResource("2_ajaph"), ExtResource("3_v8k6n")])
+finalImages = Array[Texture2D]([ExtResource("2_ajaph"), ExtResource("1_2itwn"), ExtResource("3_v8k6n")])
 metadata/_custom_type_script = "uid://b3fkc6ns15bdr"

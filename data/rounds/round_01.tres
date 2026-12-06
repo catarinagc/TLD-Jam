@@ -10,7 +10,8 @@
 [resource]
 script = ExtResource("2_i2kc4")
 title = "AI is ..."
+duration = 45.0
 picks = Array[ExtResource("2_uxcq3")]([ExtResource("2_tdmjb")])
 finalTitles = Array[String](["AI is building new habitat for wildlife", "AI is hurting the environment", "AI is developing new tools"])
-finalImages = Array[Texture2D]([ExtResource("1_3qjqj"), ExtResource("2_gx4s6"), ExtResource("3_wbu68")])
+finalImages = Array[Texture2D]([ExtResource("2_gx4s6"), ExtResource("1_3qjqj"), ExtResource("3_wbu68")])
 metadata/_custom_type_script = "uid://b3fkc6ns15bdr"
