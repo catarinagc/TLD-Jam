@@ -352,16 +352,19 @@ metadata/_edit_use_anchors_ = true
 [node name="Pág1" type="Sprite2D" parent="." unique_id=753468537]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(945, 547)
+scale = Vector2(0.865, 0.865)
 texture = ExtResource("1_1yc0h")
 
 [node name="Pág2" type="Sprite2D" parent="." unique_id=897897180]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(938, 550)
+scale = Vector2(0.865, 0.865)
 texture = ExtResource("2_f6j7a")
 
 [node name="Pág3" type="Sprite2D" parent="." unique_id=1706861352]
 modulate = Color(1, 1, 1, 0)
 position = Vector2(931, 537)
+scale = Vector2(0.865, 0.865)
 texture = ExtResource("3_jfpoo")
 
 [node name="Pág4" type="Sprite2D" parent="." unique_id=908982906]
