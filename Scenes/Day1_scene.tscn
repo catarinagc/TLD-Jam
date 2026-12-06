@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://cej6xoq01l2pk"]
 
+[ext_resource type="Script" uid="uid://bqc3e6gywswqm" path="res://Scripts/day_scene.gd" id="1_82slq"]
 [ext_resource type="Texture2D" uid="uid://culkwvqfhoi67" path="res://Assets/day1_2.PNG" id="1_eb05a"]
 [ext_resource type="Texture2D" uid="uid://c5u3wy5qqlwfu" path="res://Assets/day1_1.PNG" id="2_82slq"]
 
@@ -39,9 +40,21 @@ _data = {
 &"day1_anim": SubResource("Animation_0tlhl")
 }
 
-[node name="DAY1" type="Node2D" unique_id=530310122]
+[node name="DAY1" type="Control" unique_id=600532222 node_paths=PackedStringArray("animation_player")]
+layout_mode = 3
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1920.0
+offset_bottom = -1080.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_82slq")
+animation_player = NodePath("Day1_clouds/AnimationPlayer")
+animation_name = "day1_anim"
+duration = 5.0
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=322580316]
+layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("1_eb05a")
@@ -55,6 +68,7 @@ libraries/ = SubResource("AnimationLibrary_acm68")
 autoplay = &"day1_anim"
 
 [node name="Label" type="Label" parent="." unique_id=1794808307]
+layout_mode = 0
 offset_left = 832.0
 offset_top = 425.0
 offset_right = 1018.0
@@ -65,6 +79,7 @@ text = "DAY 1
 "
 
 [node name="Label2" type="Label" parent="." unique_id=1172956216]
+layout_mode = 0
 offset_left = 783.0
 offset_top = 548.0
 offset_right = 1123.0

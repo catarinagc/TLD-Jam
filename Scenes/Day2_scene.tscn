@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d2rgmlamm6es7"]
 
+[ext_resource type="Script" uid="uid://bqc3e6gywswqm" path="res://Scripts/day_scene.gd" id="1_asvhl"]
 [ext_resource type="Texture2D" uid="uid://cbpj6vuoiebfw" path="res://Assets/day2_2.PNG" id="1_pj1ry"]
 [ext_resource type="Texture2D" uid="uid://cehnaiyrosbnp" path="res://Assets/day2_1.PNG" id="2_asvhl"]
 
@@ -44,7 +45,10 @@ _data = {
 &"day1_anim": SubResource("Animation_0tlhl")
 }
 
-[node name="DAY1" type="Node2D" unique_id=530310122]
+[node name="DAY1" type="Node2D" unique_id=530310122 node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_asvhl")
+animation_player = NodePath("Day1_clouds/AnimationPlayer")
+animation_name = "day2_anim"
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=322580316]
 offset_right = 40.0

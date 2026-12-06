@@ -17,6 +17,11 @@ const ROUND_PATHS: Array[String] = [
 	#"res://data/rounds/round_03.tres",
 ]
 
+const DAY_INTROS: Array[String] = [
+	"res://Scenes/Day1_scene.tscn",
+	"res://Scenes/Day2_scene.tscn",
+	"res://Scenes/Day3_scene.tscn",	
+]
 
 var rounds: Array[RoundData] = []
 var current_round := -1
@@ -62,9 +67,19 @@ func start_game() -> void:
 		return
 	_reset_scores()
 	current_round = -1
-	get_tree().change_scene_to_file(GAME_SCENE)
+	_go_to_round()
 
+func _go_to_round() -> void:
+	var next := current_round + 1
+	if next < DAY_INTROS.size() and ResourceLoader.exists(DAY_INTROS[next]):
+		get_tree().change_scene_to_file(DAY_INTROS[next])
+	else:
+		get_tree().change_scene_to_file(GAME_SCENE)
 
+## Called by the intro scene when it ends.
+func finish_intro() -> void:
+	get_tree().change_scene_to_file(GAME_SCENE)   # RoundManager calls next_round() here
+	
 func _reset_scores() -> void:
 	total_editor = 0
 	total_writer = 0
@@ -89,7 +104,7 @@ func finish_round(editor_score: int, writer_score: int) -> void:
 
 func continue_after_cutscene() -> void:
 	if has_next_round():
-		get_tree().change_scene_to_file(GAME_SCENE)   # RoundManager loads the next round
+		_go_to_round()
 	else:
 		finish_game()
 
