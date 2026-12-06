@@ -17,7 +17,7 @@ const KEY_TO_BUTTON := {
 	#KEY_DOWN: JOY_BUTTON_DPAD_DOWN,
 	#KEY_LEFT: JOY_BUTTON_DPAD_LEFT,
 	#KEY_RIGHT: JOY_BUTTON_DPAD_RIGHT,
-	#KEY_SPACE: JOY_BUTTON_A,
+	KEY_SPACE: JOY_BUTTON_A,
 }
 
 # Text shown in the sequence for each direction.

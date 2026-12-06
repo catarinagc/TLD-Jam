@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dea74sogeaqqs"]
 
 [ext_resource type="Texture2D" uid="uid://b21pcthsgqk86" path="res://Assets/Pág_1.png" id="1_1yc0h"]
+[ext_resource type="Script" uid="uid://qk0ut54ooohv" path="res://Scripts/cutscene_inicial.gd" id="1_jfpoo"]
 [ext_resource type="Texture2D" uid="uid://j1h1i10vkume" path="res://Assets/Pág_2.png" id="2_f6j7a"]
 [ext_resource type="Texture2D" uid="uid://dhsk1f672j7e0" path="res://Assets/Pág_3.png" id="3_jfpoo"]
 [ext_resource type="Texture2D" uid="uid://ybq33gtob3wq" path="res://Assets/Pág_4.png" id="4_dbwu6"]
@@ -339,6 +340,7 @@ _data = {
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dbwu6"]
 
 [node name="cutscene_inicial" type="Node2D" unique_id=1907465715]
+script = ExtResource("1_jfpoo")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=2089674113]
 offset_right = 40.0
