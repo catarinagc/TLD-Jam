@@ -14,7 +14,7 @@ const RESULTS_SCENE := "res://scenes/results.tscn"
 const ROUND_PATHS: Array[String] = [
 	"res://data/rounds/round_01.tres",
 	"res://data/rounds/round_02.tres",
-	#"res://data/rounds/round_03.tres",
+	"res://data/rounds/round_03.tres",
 ]
 
 const DAY_INTROS: Array[String] = [

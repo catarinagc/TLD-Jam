@@ -59,7 +59,7 @@ autoplay = "default"
 frame_progress = 0.19596225
 
 [node name="Img0385" type="Sprite2D" parent="." unique_id=148389263]
-position = Vector2(964, 547)
+position = Vector2(958, 540)
 texture = ExtResource("3_jd5kf")
 
 [node name="ScoreLabel" type="Label" parent="." unique_id=1629897205]
