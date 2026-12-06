@@ -14,7 +14,7 @@ signal round_started(data: RoundData)
 
 @export_group("Timing")
 @export var end_delay := 1.0
-@export var end_early_when_both_done := true
+@export var end_early_when_both_done := false
 
 var state := State.IDLE
 var time_left := 0.0
@@ -63,6 +63,8 @@ func _end_round() -> void:
 
 func _check_early_finish() -> void:
 	if end_early_when_both_done and _editor_done and _writer_done:
+		_end_round()
+	elif _editor_done or _writer_done:
 		_end_round()
 
 func _process(delta: float) -> void:

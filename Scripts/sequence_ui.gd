@@ -40,11 +40,26 @@ func press(button: JoyButton) -> void:
 		if index >= sequence.size():
 			completed.emit()
 			return
+		_refresh()
 	else:
-		index = 0
 		failed.emit()
+		createNewSequence()
 		_flash_fail()
-	_refresh()
+
+
+func createNewSequence() -> void:
+	var length := sequence.size()
+	var fresh := Buttons.random_sequence(length)
+
+	# Avoid getting the exact same sequence again (only possible to avoid when length > 1).
+	var tries := 0
+	while length > 1 and fresh == sequence and tries < 10:
+		fresh = Buttons.random_sequence(length)
+		tries += 1
+
+	sequence = fresh
+	index = 0
+	_rebuild()
 
 
 func _clear_caps() -> void:
