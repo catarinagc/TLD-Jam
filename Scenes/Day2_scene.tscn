@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cehnaiyrosbnp" path="res://Assets/day2_1.PNG" id="2_asvhl"]
 
 [sub_resource type="Animation" id="Animation_rbei4"]
-length = 0.001
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -75,31 +75,31 @@ autoplay = &"day1_anim"
 
 [node name="Label" type="Label" parent="." unique_id=1794808307]
 layout_mode = 0
-offset_left = 777.0
-offset_top = 385.0
-offset_right = 1094.0
-offset_bottom = 766.0
+offset_left = 813.0
+offset_top = 415.0
+offset_right = 1130.0
+offset_bottom = 796.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 190
+theme_override_font_sizes/font_size = 120
 text = "DAY 2
 "
 
 [node name="Label2" type="Label" parent="Label" unique_id=1172956216]
 layout_mode = 0
-offset_left = -210.0
-offset_top = 148.0
-offset_right = 130.0
-offset_bottom = 298.0
+offset_left = -117.0
+offset_top = 112.0
+offset_right = 223.0
+offset_bottom = 262.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 150
+theme_override_font_sizes/font_size = 80
 text = "THEME: "
 
 [node name="Label" type="Label" parent="Label/Label2" unique_id=627615384]
 layout_mode = 0
-offset_left = 284.0
-offset_top = 9.0
-offset_right = 808.0
-offset_bottom = 164.0
+offset_left = 158.0
+offset_top = -2.0
+offset_right = 682.0
+offset_bottom = 153.0
 theme_override_colors/font_color = Color(0.9174102, 0.04478635, 0, 1)
-theme_override_font_sizes/font_size = 155
+theme_override_font_sizes/font_size = 90
 text = "HOUSING IS..."
