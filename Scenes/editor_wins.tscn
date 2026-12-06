@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://lcvyhnp4s855"]
+
+[ext_resource type="Texture2D" uid="uid://bb0cw5shl507e" path="res://Assets/day3_2.PNG" id="1_a8pem"]
+[ext_resource type="Texture2D" uid="uid://bhkiuyafwosw" path="res://Assets/day3_1.PNG" id="2_140i7"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="3_140i7"]
+
+[sub_resource type="Animation" id="Animation_nongo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.10646509]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hfmsl"]
+resource_name = "editorwins_anim"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.83666664),
+"transitions": PackedFloat32Array(0.0457527, 0.0457527),
+"update": 0,
+"values": [Vector2(1.485, 1.485), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wyka0"]
+_data = {
+&"RESET": SubResource("Animation_nongo"),
+&"editorwins_anim": SubResource("Animation_hfmsl")
+}
+
+[node name="Editor_wins" type="Node2D" unique_id=2079121644]
+
+[node name="Day32" type="Sprite2D" parent="." unique_id=1983691756]
+position = Vector2(959, 543)
+texture = ExtResource("1_a8pem")
+
+[node name="Day31" type="Sprite2D" parent="." unique_id=1767766005]
+position = Vector2(958, 539)
+texture = ExtResource("2_140i7")
+
+[node name="Label" type="Label" parent="." unique_id=1155027903]
+offset_left = 481.0
+offset_top = 514.0
+offset_right = 1380.0
+offset_bottom = 713.0
+rotation = -0.10646509
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 200
+text = "THE EDITOR WINS!"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1374274405]
+libraries/ = SubResource("AnimationLibrary_wyka0")
+autoplay = &"editorwins_anim"
+
+[node name="shader_blur" type="ColorRect" parent="AnimationPlayer" unique_id=1523300264]
+material = ExtResource("3_140i7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.0033776, 1.0659571)
