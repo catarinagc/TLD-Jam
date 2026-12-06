@@ -4,5 +4,5 @@
 
 [resource]
 shader = ExtResource("1_y8642")
-shader_parameter/blur = 0.0
-shader_parameter/tint = Color(0, 0, 0, 0.35)
+shader_parameter/blur = 0.2000000095
+shader_parameter/tint = Color(0.59607846, 0.38431373, 0.24705882, 0.22352941)

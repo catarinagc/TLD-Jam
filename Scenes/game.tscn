@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://cs4pbgmqaukko" path="res://Assets/IMG_0400.PNG" id="10_ldgsr"]
 [ext_resource type="Texture2D" uid="uid://cy3ydu20ejwl5" path="res://Assets/IMG_0398.PNG" id="11_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://nuf661v6fr2v" path="res://Assets/mesa.PNG" id="14_nb51f"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="16_nnt18"]
 
 [sub_resource type="Animation" id="Animation_ewbju"]
 length = 0.001
@@ -393,3 +394,12 @@ offset_right = -0.1799984
 offset_bottom = 557.905
 scale = Vector2(99.01821, 0.57487446)
 color = Color(0.8956367, 0.31824926, 0.3230531, 1)
+
+[node name="shader_blur" type="ColorRect" parent="." unique_id=1458865977]
+material = ExtResource("16_nnt18")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bb0cw5shl507e" path="res://Assets/day3_2.PNG" id="1_m0k82"]
 [ext_resource type="Script" uid="uid://bqc3e6gywswqm" path="res://Scripts/day_scene.gd" id="1_wpt5k"]
 [ext_resource type="Texture2D" uid="uid://bhkiuyafwosw" path="res://Assets/day3_1.PNG" id="2_wpt5k"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="4_bybnv"]
 
 [sub_resource type="Animation" id="Animation_rbei4"]
 length = 0.001
@@ -152,3 +153,12 @@ offset_bottom = 179.0
 theme_override_colors/font_color = Color(0.9174102, 0.04478635, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "THE IBERIAN LYNX…"
+
+[node name="shader_blur" type="ColorRect" parent="." unique_id=2086781482]
+material = ExtResource("4_bybnv")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

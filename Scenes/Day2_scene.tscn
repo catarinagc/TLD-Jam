@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bqc3e6gywswqm" path="res://Scripts/day_scene.gd" id="1_asvhl"]
 [ext_resource type="Texture2D" uid="uid://cbpj6vuoiebfw" path="res://Assets/day2_2.PNG" id="1_pj1ry"]
 [ext_resource type="Texture2D" uid="uid://cehnaiyrosbnp" path="res://Assets/day2_1.PNG" id="2_asvhl"]
+[ext_resource type="Material" uid="uid://65m4gha6e7vv" path="res://Scripts/shader/blur.tres" id="4_jf6r8"]
 
 [sub_resource type="Animation" id="Animation_rbei4"]
 length = 0.2
@@ -152,3 +153,12 @@ offset_bottom = 153.0
 theme_override_colors/font_color = Color(0.9174102, 0.04478635, 0, 1)
 theme_override_font_sizes/font_size = 90
 text = "HOUSING IS..."
+
+[node name="shader_blur" type="ColorRect" parent="." unique_id=1333971488]
+material = ExtResource("4_jf6r8")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
