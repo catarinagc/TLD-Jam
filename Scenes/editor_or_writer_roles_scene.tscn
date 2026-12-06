@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bchaxw21o66y6"]
+
+[ext_resource type="Texture2D" uid="uid://b7ay1x8cfmx2m" path="res://Assets/ReadyScreen.png" id="1_y7f7a"]
+
+[node name="editor or writer roles_scene" type="Node2D" unique_id=924366899]
+
+[node name="ReadyScreen" type="Sprite2D" parent="." unique_id=1088708869]
+position = Vector2(958, 543)
+texture = ExtResource("1_y7f7a")
+
+[node name="READY_editor" type="Button" parent="." unique_id=1901914174]
+offset_left = 773.00006
+offset_top = 729.0
+offset_right = 1250.0
+offset_bottom = 976.0
+rotation = -0.10471976
+theme_override_colors/font_color = Color(0.9798544, 0.32710958, 0.3654131, 1)
+theme_override_font_sizes/font_size = 240
+text = "READY?"
+
+[node name="READY-writer" type="Button" parent="." unique_id=1114143828]
+offset_left = 645.0
+offset_top = 155.0
+offset_right = 1122.0
+offset_bottom = 402.0
+rotation = 0.10471976
+theme_override_colors/font_color = Color(0.40213498, 0.63394177, 0.66389716, 1)
+theme_override_font_sizes/font_size = 240
+text = "READY?"

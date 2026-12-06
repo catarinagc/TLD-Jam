@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://cm3woi8ya8he8" path="res://Scripts/button_icons.tres" id="8_o5yvi"]
 [ext_resource type="Texture2D" uid="uid://cs4pbgmqaukko" path="res://Assets/IMG_0400.PNG" id="10_ldgsr"]
 [ext_resource type="Texture2D" uid="uid://cy3ydu20ejwl5" path="res://Assets/IMG_0398.PNG" id="11_o5yvi"]
+[ext_resource type="Texture2D" uid="uid://nuf661v6fr2v" path="res://Assets/mesa.PNG" id="14_nb51f"]
 
 [sub_resource type="Animation" id="Animation_ewbju"]
 length = 0.001
@@ -333,6 +334,10 @@ offset_right = 19.0
 grow_horizontal = 2
 grow_vertical = 2
 columns = 3
+
+[node name="mesa_writer" type="Sprite2D" parent="WriterArea/VBoxContainer" unique_id=105903846]
+position = Vector2(960, 179)
+texture = ExtResource("14_nb51f")
 
 [node name="Left" type="Control" parent="WriterArea/VBoxContainer" unique_id=1643197503]
 clip_contents = true
